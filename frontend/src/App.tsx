@@ -73,6 +73,10 @@ export default function App() {
             <div>
               <h3>Gate evidence</h3>
               <ul>{detail.evidence.gates.map((g) => <li key={g.gate}><Badge status={g.status} /> <b>{g.gate}</b> {g.summary}</li>)}</ul>
+              {detail.fail_to_pass && detail.fail_to_pass.length > 0 && (
+                <><h3>SWE-bench Test Split ({detail.fail_to_pass.length} fail_to_pass / {detail.pass_to_pass_count ?? 0} pass_to_pass)</h3>
+                <pre>{detail.fail_to_pass.join("\n")}</pre></>
+              )}
               {detail.patch && <><h3>Reference patch</h3><pre>{detail.patch}</pre></>}
             </div>
           </div>

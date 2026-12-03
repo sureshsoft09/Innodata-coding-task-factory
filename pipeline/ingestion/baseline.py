@@ -38,6 +38,8 @@ def run_baseline(adapter: TestAdapter, executor: Executor, repo_dir: Path, selec
             base.flaky.append(test_id)
         elif statuses == {"passed"}:
             base.stable_passing.append(test_id)
+        elif statuses == {"skipped"}:
+            continue  # platform-skipped / xfailed tests are not failures
         else:
             base.stable_failing.append(test_id)
     base.stable_passing_nodes = sorted(

@@ -50,7 +50,7 @@ def build_image(cfg: RepoConfig, repo_dir: Path) -> str:
     dockerfile.write_text(
         f"FROM python:{cfg.python_version}-slim\n"
         f"WORKDIR /workspace\n"
-        f"RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git && rm -rf /var/lib/apt/lists/*\n"
+        f"RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git less && rm -rf /var/lib/apt/lists/*\n"
         f"COPY . /workspace\n"
         f"RUN {install}\n",
         encoding="utf-8",

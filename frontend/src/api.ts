@@ -22,6 +22,8 @@ export interface TaskDetail {
   evidence: { task_id: string; title: string; shipped: boolean; reasons: string[]; gates: GateResult[] };
   instruction: string;
   patch: string | null;
+  fail_to_pass?: string[];
+  pass_to_pass_count?: number;
 }
 
 async function get<T>(path: string): Promise<T> {

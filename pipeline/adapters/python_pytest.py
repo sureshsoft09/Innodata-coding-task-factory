@@ -10,7 +10,7 @@ from ..utils.executor import Executor
 from .base import TestAdapter, TestReport
 
 _VERBOSE_LINE_RE = re.compile(
-    r"^([^\s]+::[^\s]+(?:\[[^\]]*\])?)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b"
+    r"^([^\s]+::.+?)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b"
 )
 _STATUS_MAP = {
     "PASSED": "passed",

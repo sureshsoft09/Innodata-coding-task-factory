@@ -27,13 +27,13 @@ def test_parse_verbose_nodes():
         "tests/test_a.py::test_ok PASSED [ 25%]\n"
         "tests/test_a.py::TestCls::test_bad FAILED [ 50%]\n"
         "tests/test_a.py::test_skip SKIPPED [ 75%]\n"
-        "tests/test_b.py::test_param[a-1] PASSED [100%]\n"
+        "tests/test_b.py::test_param[a - 1 ] PASSED [100%]\n"
     )
     assert parse_verbose_nodes(out) == {
         "tests/test_a.py::test_ok": "passed",
         "tests/test_a.py::TestCls::test_bad": "failed",
         "tests/test_a.py::test_skip": "skipped",
-        "tests/test_b.py::test_param[a-1]": "passed",
+        "tests/test_b.py::test_param[a - 1 ]": "passed",
     }
 
 

@@ -67,5 +67,12 @@ def task_detail(repo: str, task_id: str):
     folder = run / ("tasks" if evidence["shipped"] else "rejected") / task_id
     instruction = (folder / "instruction.md").read_text(encoding="utf-8") if (folder / "instruction.md").exists() else ""
     patch = folder / "solution" / "patch.diff"
-    return {"evidence": evidence, "instruction": instruction,
-            "patch": patch.read_text(encoding="utf-8") if patch.exists() else None}
+    f2p = folder / "tests" / "fail_to_pass.json"
+    p2p = folder / "tests" / "pass_to_pass.json"
+    return {
+        "evidence": evidence,
+        "instruction": instruction,
+        "patch": patch.read_text(encoding="utf-8") if patch.exists() else None,
+        "fail_to_pass": _read_json(f2p) if f2p.exists() else [],
+        "pass_to_pass_count": len(_read_json(p2p)) if p2p.exists() else 0,
+    }

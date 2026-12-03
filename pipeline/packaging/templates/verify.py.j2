@@ -24,7 +24,7 @@ FEATURE_TEST_FILES = {{ feature_test_files | tojson }}
 FLAKY_TESTS = set({{ flaky_tests | tojson }})
 
 _VERBOSE_RE = re.compile(
-    r"^([^\s]+::[^\s]+(?:\[[^\]]*\])?)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b"
+    r"^([^\s]+::.+?)\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b"
 )
 _STATUS_MAP = {
     "PASSED": "passed",

@@ -3,7 +3,7 @@ FROM python:{{ python_version }}-slim
 WORKDIR /app
 {% if repo_url and base_commit != "n/a" %}
 RUN apt-get update -qq \
-    && apt-get install -y -qq --no-install-recommends git \
+    && apt-get install -y -qq --no-install-recommends git less \
     && rm -rf /var/lib/apt/lists/*
 RUN git clone --quiet {{ repo_url }} /app \
     && git -c advice.detachedHead=false checkout --quiet {{ base_commit }}
