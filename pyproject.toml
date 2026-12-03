@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-factory"
+version = "0.1.0"
+description = "Innodata AI Hackathon - Track 1: Coding Task Factory (generate validated Harbor coding tasks from a real repository)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "pytest>=8.0",          # used to run the target repo's tests in local-executor mode
+]
+
+[project.optional-dependencies]
+vertex = ["google-genai>=1.0"]   # Gemini on Vertex AI (default AI backend)
+agents = [
+    "google-adk>=1.0",      # agent orchestration (agentic solution builder, Phase 2)
+    "litellm>=1.40",        # other providers (Anthropic, OpenAI, ...)
+]
+mcp = ["mcp>=1.2"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["ruff>=0.5", "mypy>=1.10", "pre-commit>=3.7"]
+all = ["task-factory[vertex,agents,mcp,api,dev]"]
+
+[project.scripts]
+taskfactory = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*", "mcp_servers*", "backend*"]
+
+[tool.setuptools.package-data]
+pipeline = ["packaging/templates/*.j2", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", ".venv", "work", "output", "frontend"]
+markers = ["integration: end-to-end tests that run the pipeline on the fixture repo"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["tests/fixtures", "work", "output", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+    "E501",   # long lines: regex tables and test data read better unwrapped
+    "UP042",  # (str, Enum) kept for clarity; StrEnum would also work on 3.11+
+]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

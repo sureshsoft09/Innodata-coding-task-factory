@@ -1,0 +1,9 @@
+# Bundled fixture repository (tiny library-management app) used for smoke tests and demos.
+name: sample_repo
+path: tests/fixtures/sample_repo
+base_commit: null            # fixture is not a git repo; real repos must pin a commit
+language: python
+test_framework: pytest
+python_version: "3.11"
+install_command: null        # e.g. "pip install -e ." for real repos
+regression_tests: ["tests"]

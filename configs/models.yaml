@@ -1,0 +1,11 @@
+# Model aliases used by the pipeline -> concrete model ids.
+# Default backend: Vertex AI (--llm vertex), location "global" (Gemini 3.x models are served there for our
+# project; us-central1 returned 404). Verified on 2026-11-30 with `python -m pipeline.cli llm-check`.
+# For --llm litellm use LiteLLM names, e.g. "anthropic/claude-sonnet-5-5".
+planner: gemini-3.1-pro-preview
+spec_writer: gemini-3.8-flash
+coder: gemini-3.1-pro-preview
+test_writer: gemini-3.1-pro-preview
+reviewer: gemini-3.8-flash      # ideally a DIFFERENT model family from the generators (reduces self-agreement)
+repair: gemini-3.1-pro-preview
+cheap_dev: gemini-3.8-flash

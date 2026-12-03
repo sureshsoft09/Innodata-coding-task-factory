@@ -1,0 +1,17 @@
+# Small LIVE AI run on the bundled fixture repo (real model calls, local executor).
+num_tasks: 3                  # stop once 3 tasks have shipped
+overgenerate_factor: 2.0      # plan up to 6 candidates (3 per LLM strategy)
+max_parallel: 1
+budget_usd: 2.0               # only effective once configs/pricing.yaml has prices for the models used
+max_tokens: 600000            # hard cap that works regardless of pricing
+executor: local               # fixture only; generated code is safety-screened (G0) before any execution
+baseline_runs: 2
+reference_runs: 2
+min_feature_fail_ratio: 0.5
+mutation_kill_threshold: 0.8
+max_mutants: 40
+max_repair_iterations: 2
+require_llm_gates: false
+test_timeout_s: 120
+output_dir: output
+work_dir: work

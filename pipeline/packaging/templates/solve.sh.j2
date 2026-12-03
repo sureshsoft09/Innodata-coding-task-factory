@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Reference solution (oracle) for {{ task_id }}: copies the solution files into the repo.
+# patch.diff contains the same change as a unified diff for human review.
+set -euo pipefail
+REPO_DIR="${REPO_DIR:-/app}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cp -r "$SCRIPT_DIR/files/." "$REPO_DIR/"

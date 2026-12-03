@@ -1,0 +1,6 @@
+# Starting state for task {{ task_id }} (repo {{ repo }} @ {{ base_commit }}).
+# [VERIFY] working directory convention against the Harbor spec.
+FROM python:{{ python_version }}-slim
+WORKDIR /app
+COPY repo/ /app/
+RUN pip install --no-cache-dir pytest{% if install_command %} && {{ install_command }}{% endif %}

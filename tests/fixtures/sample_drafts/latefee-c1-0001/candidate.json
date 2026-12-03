@@ -1,0 +1,16 @@
+{
+  "task_id": "latefee-c1-0001",
+  "title": "Late fee calculation for returned books",
+  "strategy": "S3_extension_point",
+  "category": "C1_business_rule",
+  "difficulty": "medium",
+  "rules": [
+    "Fee is 5 per full day after due_date",
+    "Returning on or before due_date costs 0",
+    "Fee is capped at 200",
+    "Premium members get the first 3 late days free",
+    "returned_on before borrowed_on raises ValueError"
+  ],
+  "target_files": ["library/fees.py"],
+  "rationale": "Hand-written fixture showing a well-tested business-rule task. Expected: SHIPPED."
+}

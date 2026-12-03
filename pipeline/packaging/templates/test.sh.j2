@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Verifier for {{ task_id }}: installs hidden feature tests, runs feature + regression tests, writes reward.
+# [VERIFY] reward file location against the Harbor spec.
+set -uo pipefail
+REPO_DIR="${REPO_DIR:-/app}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REWARD_FILE="${REWARD_FILE:-/logs/verifier/reward.txt}"
+mkdir -p "$(dirname "$REWARD_FILE")"
+
+cp -r "$SCRIPT_DIR/feature/." "$REPO_DIR/"
+cd "$REPO_DIR"
+
+python -m pytest -q -p no:cacheprovider {{ selectors }}
+status=$?
+
+if [ "$status" -eq 0 ]; then echo 1 > "$REWARD_FILE"; else echo 0 > "$REWARD_FILE"; fi
+exit 0

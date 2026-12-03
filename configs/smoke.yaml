@@ -1,0 +1,17 @@
+# Smoke-test configuration: runs the deterministic pipeline on the bundled fixture repo
+# using hand-written drafts (no LLM calls, no Docker). Use this to check your setup.
+num_tasks: 3
+overgenerate_factor: 1.0
+max_parallel: 1
+budget_usd: 0.0
+executor: local
+baseline_runs: 2
+reference_runs: 2
+min_feature_fail_ratio: 1.0
+mutation_kill_threshold: 0.8
+max_mutants: 40
+max_repair_iterations: 0
+require_llm_gates: false
+test_timeout_s: 120
+output_dir: output
+work_dir: work

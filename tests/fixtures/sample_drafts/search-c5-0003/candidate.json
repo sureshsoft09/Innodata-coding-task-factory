@@ -1,0 +1,16 @@
+{
+  "task_id": "search-c5-0003",
+  "title": "Book search by title or author",
+  "strategy": "S1_feature_removal",
+  "category": "C5_search_filter_sort",
+  "difficulty": "easy",
+  "rules": [
+    "Empty or blank query returns an empty list",
+    "Case-insensitive substring match on title or author",
+    "Query is trimmed",
+    "Results sorted by title (case-insensitive) then ISBN"
+  ],
+  "target_files": ["library/search.py"],
+  "remove_from_repo": ["library/search.py", "tests/test_search.py"],
+  "rationale": "Feature-removal fixture: the original search module and its tests are removed; the original code becomes the reference solution and the original tests become feature tests. Expected: SHIPPED."
+}

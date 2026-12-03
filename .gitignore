@@ -1,0 +1,36 @@
+# secrets - NEVER commit
+.env
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# pipeline scratch (clones, workspaces, caches)
+work/
+.tf_cache/
+
+# generated output: commit only curated samples (see output/README.md)
+output/*/
+!output/README.md
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*.docx
+
+# logs
+*.log

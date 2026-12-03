@@ -1,0 +1,15 @@
+{
+  "task_id": "isbn-c2-0002",
+  "title": "ISBN-10 checksum validation",
+  "strategy": "S3_extension_point",
+  "category": "C2_validation",
+  "difficulty": "easy",
+  "rules": [
+    "Hyphens are ignored",
+    "Exactly 10 characters after removing hyphens",
+    "Only digits, plus 'X' (value 10) in the last position",
+    "Weighted sum (weights 10..1) must be divisible by 11"
+  ],
+  "target_files": ["library/isbn.py"],
+  "rationale": "Fixture with deliberately WEAK feature tests. Expected: REJECTED at gate G3 (mutants survive)."
+}

@@ -1,0 +1,9 @@
+# [VERIFY] Fill in once organisers share the official repository.
+name: official_repo
+url: https://example.com/REPLACE/ME.git
+base_commit: REPLACE_WITH_COMMIT_SHA
+language: python
+test_framework: pytest
+python_version: "3.11"
+install_command: "pip install -e .[test]"
+regression_tests: ["tests"]
