@@ -33,7 +33,13 @@ CODE_PATTERNS: dict[str, str] = {
     "outbound HTTP": r"\b(requests|httpx|urllib\.request|aiohttp)\.(get|post|put|urlopen|request)\(",
     "disables TLS verification": r"verify\s*=\s*False|_create_unverified_context",
     "destructive filesystem": r"\bshutil\.rmtree\(\s*['\"]/|\brm\s+-rf\s+/",
-    "reads secrets/env dumps": r"os\.environ\b(?!\.get\(|\[)|/etc/(passwd|shadow)|\.ssh/",
+    "reads secrets/env dumps": r"dict\(\s*os\.environ\s*\)|/etc/(passwd|shadow)|\.ssh/",
+}
+
+TEST_ONLY_PATTERNS: dict[str, str] = {
+    "external network URL in test": r"https?://(?!localhost\b|127\.0\.0\.1\b|0\.0\.0\.0\b|example\.(?:com|org|net)\b)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}",
+    "real credential/secret in test": r"\b(sk-[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}|AKIA[0-9A-Z]{16})\b",
+    "live API key env lookup in test": r"os\.(?:environ(?:\.get)?|getenv)\(\s*['\"](?:OPENAI|ANTHROPIC|GOOGLE|AWS|GITHUB|API)_?(?:API_)?(?:KEY|TOKEN|SECRET)['\"]",
 }
 
 
@@ -46,14 +52,18 @@ def screen_candidate(cand: Candidate, instruction: str = "") -> list[str]:
     return [f"unsafe intent: {hit}" for hit in _scan(text, INTENT_PATTERNS)]
 
 
-def screen_code(files: dict[str, str]) -> list[str]:
+def screen_code(files: dict[str, str], *, is_tests: bool = False) -> list[str]:
     hits: list[str] = []
     for rel, src in files.items():
         for name in _scan(src, CODE_PATTERNS):
             hits.append(f"unsafe code in {rel}: {name}")
+        if is_tests:
+            for name in _scan(src, TEST_ONLY_PATTERNS):
+                hits.append(f"unsafe test in {rel}: {name}")
     return hits
 
 
 def screen_draft(draft: TaskDraft) -> list[str]:
     return (screen_candidate(draft.candidate, draft.instruction)
-            + screen_code(draft.solution_files) + screen_code(draft.feature_test_files))
+            + screen_code(draft.solution_files, is_tests=False)
+            + screen_code(draft.feature_test_files, is_tests=True))

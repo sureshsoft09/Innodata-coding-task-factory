@@ -1,3 +1,3 @@
-from .gateway import CostTracker, LLMGateway
+from .gateway import BudgetExceeded, CostTracker
 
-__all__ = ["CostTracker", "LLMGateway"]
+__all__ = ["BudgetExceeded", "CostTracker"]

@@ -1,0 +1,38 @@
+# Production run config for pallets/click (Docker + Harbor 0.25.x verified).
+num_tasks: 8                  # target 8 shipped diverse tasks (guideline minimum: 5)
+overgenerate_factor: 2.5      # plan ~20 candidates to absorb rejections
+max_parallel: 2               # safe concurrency for Vertex rate limits + 4-vCPU VM
+budget_usd: 15.0
+max_tokens: 2500000
+
+executor: docker
+
+baseline_runs: 3
+reference_runs: 3
+min_feature_fail_ratio: 0.5   # guard tests (>=0) are automatically moved to pass_to_pass.json
+mutation_kill_threshold: 0.8
+max_mutants: 30               # cap per task to keep runtime fast while preserving high signal
+max_repair_iterations: 3
+require_llm_gates: true       # G4 partial + G5 clarity must PASS for every shipped task
+require_harbor: true          # Harbor 0.25.x nop=0.0 & oracle=1.0 must PASS for every shipped task
+harbor_timeout_s: 900
+test_timeout_s: 300
+
+category_mix:
+  C1_business_rule: 2
+  C2_validation: 2
+  C3_api_or_cli: 2
+  C4_transformation: 2
+  C5_search_filter_sort: 1
+  C6_state_machine: 1
+  C8_configuration: 2
+  C9_cross_module: 1
+  C11_architecture_refactor: 1
+
+difficulty_mix:
+  easy: 2
+  medium: 4
+  hard: 2
+
+output_dir: output
+work_dir: work

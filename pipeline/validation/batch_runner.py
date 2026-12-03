@@ -19,9 +19,10 @@ from pathlib import Path
 
 
 def _purge_workspace_modules(root: str) -> None:
+    norm_root = os.path.normcase(os.path.realpath(root))
     for name, mod in list(sys.modules.items()):
         f = getattr(mod, "__file__", None) or ""
-        if f and os.path.abspath(f).startswith(root) and ".tf_batch_runner" not in f:
+        if f and os.path.normcase(os.path.realpath(f)).startswith(norm_root) and ".tf_batch_runner" not in f:
             del sys.modules[name]
 
 
@@ -36,7 +37,11 @@ def main(spec_path: str, results_path: str) -> int:
     import pytest
 
     root = os.path.abspath(os.getcwd())
-    sys.path.insert(0, root)
+    src_dir = os.path.join(root, "src")
+    if os.path.isdir(src_dir) and src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+    if root not in sys.path:
+        sys.path.insert(0, root)
     sys.dont_write_bytecode = True
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     done = set()

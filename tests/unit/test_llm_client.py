@@ -1,6 +1,6 @@
 import pytest
 
-from pipeline.generation.llm_generator import _clean_files
+from pipeline.generation.llm_generator import _clean_files, apply_model_changes
 from pipeline.llm.client import FakeClient, parse_json
 from pipeline.llm.gateway import BudgetExceeded, CostTracker
 from pipeline.planning.strategies.llm_common import ask_planner
@@ -45,3 +45,18 @@ def test_planner_drops_invalid_candidates(tmp_path):
     cands = ask_planner(client, {"modules": {}}, "", Strategy.EXTENSION_POINT, "g", limit=5)
     assert [c.title for c in cands] == ["Good"]
     assert cands[0].task_id == "good-c1-0001"
+
+
+def test_apply_model_changes_edits():
+    base = {"src/click/core.py": "def foo(x):\n    return x + 1\n\ndef bar(y):\n    return y * 2\n"}
+    payload = {
+        "files": {"src/click/helper.py": "def helper():\n    return 42"},
+        "edits": [{"path": "src/click/core.py", "old": "def foo(x):\n    return x + 1",
+                   "new": "def foo(x):\n    return x + 2"}],
+    }
+    out = apply_model_changes(payload, base, tests=False)
+    assert out["src/click/helper.py"] == "def helper():\n    return 42\n"
+    assert "return x + 2" in out["src/click/core.py"]
+    assert "def bar(y):" in out["src/click/core.py"]
+    with pytest.raises(ValueError, match="not found"):
+        apply_model_changes({"edits": [{"path": "src/click/core.py", "old": "missing", "new": "x"}]}, base, tests=False)

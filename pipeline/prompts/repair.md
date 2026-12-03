@@ -12,4 +12,5 @@ Gate name, summary and logs (failing tests, surviving mutants, uncaught partial 
 - G5 with realism issues (broken domain invariant, contrived rule, security weakening) -> "reject".
   Do not try to argue an unrealistic task into passing.
 
-Output JSON: {"target": "instruction|solution|tests|reject", "files": {...}, "reason": "..."}
+For large files (>100 lines), use `edits` (exact `old` -> `new` snippets) instead of rewriting the whole file.
+Output JSON: {"target": "instruction|solution|tests|reject", "instruction": "...", "files": {...}, "edits": [...], "reason": "..."}

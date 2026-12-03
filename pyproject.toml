@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 vertex = ["google-genai>=1.0"]   # Gemini on Vertex AI (default AI backend)
+harbor = ["harbor==0.25.*"]      # Harbor 0.25.x CLI for nop/oracle & G6 agent verification
 agents = [
     "google-adk>=1.0",      # agent orchestration (agentic solution builder, Phase 2)
     "litellm>=1.40",        # other providers (Anthropic, OpenAI, ...)
@@ -24,7 +25,7 @@ agents = [
 mcp = ["mcp>=1.2"]
 api = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
 dev = ["ruff>=0.5", "mypy>=1.10", "pre-commit>=3.7"]
-all = ["task-factory[vertex,agents,mcp,api,dev]"]
+all = ["task-factory[vertex,harbor,agents,mcp,api,dev]"]
 
 [project.scripts]
 taskfactory = "pipeline.cli:main"

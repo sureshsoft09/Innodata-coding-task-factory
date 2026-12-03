@@ -40,6 +40,7 @@ class RepoConfig(BaseModel):
     url: str | None = None
     path: str | None = None
     base_commit: str | None = None
+    license: str | None = None
     language: str = "python"
     test_framework: str = "pytest"
     python_version: str = "3.11"
@@ -62,6 +63,8 @@ class RunConfig(BaseModel):
     max_mutants: int = 40
     max_repair_iterations: int = 3
     require_llm_gates: bool = False
+    require_harbor: bool = False
+    harbor_timeout_s: int = 900
     test_timeout_s: int = 300
     category_mix: dict[str, float] = Field(default_factory=dict)
     difficulty_mix: dict[str, float] = Field(default_factory=dict)

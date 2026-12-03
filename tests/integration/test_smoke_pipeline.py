@@ -31,8 +31,14 @@ def test_smoke_pipeline(tmp_path, monkeypatch):
 
     task = run / "tasks" / "latefee-c1-0001"
     for rel in ("task.toml", "instruction.md", "environment/Dockerfile", "solution/solve.sh",
-                "solution/patch.diff", "tests/test.sh", "tests/feature/tests/test_fees.py", "metadata.json"):
+                "solution/patch.diff", "tests/test.sh", "tests/verify.py",
+                "tests/fail_to_pass.json", "tests/pass_to_pass.json",
+                "tests/feature/tests/test_fees.py", "metadata.json"):
         assert (task / rel).exists(), rel
+    f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
+    p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text())
+    assert len(f2p) >= 1 and len(p2p) >= 1
+    assert (run / "report" / "index.html").exists()
     # starting state shipped to the agent must not contain the solution
     assert not (task / "environment/repo/library/fees.py").exists()
     assert not (run / "tasks" / "search-c5-0003" / "environment/repo/library/search.py").exists()

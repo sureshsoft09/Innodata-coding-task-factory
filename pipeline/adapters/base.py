@@ -11,7 +11,8 @@ from ..utils.executor import Executor
 @dataclass
 class TestReport:
     __test__ = False
-    cases: dict[str, str] = field(default_factory=dict)  # test id -> passed|failed|error|skipped
+    cases: dict[str, str] = field(default_factory=dict)  # junit id -> passed|failed|error|skipped
+    node_cases: dict[str, str] = field(default_factory=dict)  # exact pytest node id (path::test) -> status
     returncode: int = 0
     timed_out: bool = False
     raw_output: str = ""

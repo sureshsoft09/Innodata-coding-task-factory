@@ -1,8 +1,8 @@
 """C-08: validation gates G0-G6. Every candidate task must pass these before it is shipped.
 
-G0 structure & leaks     | G1 starting state: regression passes, feature tests FAIL
-G2 reference solution    | G3 mutation testing        | G4 partial solutions
-G5 clarity review (LLM)  | G6 agent solvability (separate stage, informational)
+G0 structure, leaks & safety | G1 starting state: regression passes, feature tests FAIL
+G2 reference solution        | G3 mutation testing         | G4 partial solutions
+G5 clarity review (LLM)      | G5b Harbor nop/oracle check | G6 agent solvability
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ class Validator:
         self.repo_cfg = repo_cfg
         self.adapter = adapter
         self.executor = executor
+        self.baseline = baseline
         self.flaky = set(baseline.flaky)
         self.work_dir = work_dir
         self.reviewer = reviewer
@@ -74,6 +75,18 @@ class Validator:
     def _regression_selectors(self, ws: Path) -> list[str]:
         return [s for s in self.repo_cfg.regression_tests if (ws / s.split("::")[0]).exists()]
 
+    def _dedup_selectors(self, reg_sel: list[str], feat_files: list[str]) -> list[str]:
+        """Avoid double-collecting feature test files already inside a regression directory selector."""
+        out = list(reg_sel)
+        reg_dirs = {s.rstrip("/") for s in reg_sel if "::" not in s and not s.endswith(".py")}
+        for f in feat_files:
+            if f in out:
+                continue
+            if any(f.startswith(d + "/") for d in reg_dirs):
+                continue
+            out.append(f)
+        return out
+
     @staticmethod
     def _gate(name: str, ok: bool, summary: str, start: float, **details) -> GateResult:
         return GateResult(gate=name, status=GateStatus.PASS if ok else GateStatus.FAIL, summary=summary,
@@ -88,11 +101,14 @@ class Validator:
         starting = read_tree(starting_dir)
         results: list[GateResult] = [self.g0_structure(draft, starting)]
         ws = new_workspace(starting_dir, self.work_dir, f"val_{draft.candidate.task_id}")
+        guard_nodes: set[str] = set()
         try:
             if results[-1].status == GateStatus.PASS:
-                results.append(self.g1_starting_state(draft, ws))
+                g1 = self.g1_starting_state(draft, ws)
+                results.append(g1)
+                guard_nodes = set(g1.details.get("feature_already_passing_nodes") or [])
             if results[-1].status == GateStatus.PASS:
-                results.append(self.g2_reference(draft, ws))
+                results.append(self.g2_reference(draft, ws, guard_nodes))
             if results[-1].status == GateStatus.PASS:
                 results.append(self.g3_mutation(draft, ws, starting))
                 results.append(self.g4_partials(draft, ws))
@@ -149,8 +165,10 @@ class Validator:
         n = max(1, len(feat.cases))
         fail_ratio = len(feat.not_passed) / n
         already_passing = sorted(feat.passed)
-        # Feature tests that already pass are allowed as "guard tests" for unchanged behaviour (common in
-        # rule-mutation tasks), as long as enough of the feature tests fail without the change.
+        already_passing_nodes = sorted(k for k, v in feat.node_cases.items() if v == "passed")
+        failing_nodes = sorted(k for k, v in feat.node_cases.items() if v in ("failed", "error"))
+        # Feature tests that already pass are moved to pass_to_pass.json as guard tests during packaging,
+        # so Harbor nop reward is guaranteed to be 0.0 as long as fail_to_pass is non-empty.
         ok = (not broken and not reg.timed_out and bool(feat.not_passed)
               and fail_ratio >= self.cfg.min_feature_fail_ratio)
         if broken:
@@ -159,27 +177,64 @@ class Validator:
             summary = (f"only {fail_ratio:.0%} of feature tests fail before the change, need "
                        f"{self.cfg.min_feature_fail_ratio:.0%} (feature exists or tests weak)")
         else:
-            guards = f", {len(already_passing)} guard tests pass before" if already_passing else ""
+            guards = f", {len(already_passing)} guard tests moved to pass_to_pass" if already_passing else ""
             summary = (f"regression {len(reg.passed)} pass; {len(feat.not_passed)}/{len(feat.cases)} feature "
                        f"tests fail before the change{guards}")
-        return self._gate("G1_starting_state", ok, summary, t, regression_counts=reg.counts(),
-                          regression_broken=broken, feature_counts=feat.counts(),
-                          feature_fail_ratio=round(fail_ratio, 3), feature_already_passing=already_passing)
+        return self._gate(
+            "G1_starting_state", ok, summary, t,
+            regression_counts=reg.counts(), regression_broken=broken,
+            feature_counts=feat.counts(), feature_fail_ratio=round(fail_ratio, 3),
+            feature_already_passing=already_passing,
+            feature_already_passing_nodes=already_passing_nodes,
+            feature_failing_nodes=failing_nodes,
+        )
 
-    def g2_reference(self, draft: TaskDraft, ws: Path) -> GateResult:
+    def g2_reference(self, draft: TaskDraft, ws: Path, guard_nodes: set[str] | None = None) -> GateResult:
         t = time.monotonic()
         write_files(ws, draft.solution_files)
-        selectors = self._regression_selectors(ws) + list(draft.feature_test_files)
+        reg_sel = self._regression_selectors(ws)
+        feat_sel = list(draft.feature_test_files)
+        selectors = self._dedup_selectors(reg_sel, feat_sel)
         runs = []
+        last_all_nodes: dict[str, str] = {}
         for _ in range(max(1, self.cfg.reference_runs)):
             rep = self._run(ws, selectors)
-            runs.append({"failing": sorted(rep.not_passed - self.flaky), "counts": rep.counts(),
-                         "timed_out": rep.timed_out, "all_ok": bool(rep.cases) and not (rep.not_passed - self.flaky)
-                         and not rep.timed_out, "tail": "" if rep.all_passed else rep.raw_output[-1500:]})
-        ok = all(r["all_ok"] for r in runs)
-        summary = (f"reference passes all tests in {len(runs)}/{len(runs)} runs" if ok
-                   else f"reference fails: {runs[-1]['failing'][:5]}")
-        return self._gate("G2_reference", ok, summary, t, runs=runs)
+            last_all_nodes = rep.node_cases
+            runs.append({
+                "failing": sorted(rep.not_passed - self.flaky),
+                "counts": rep.counts(),
+                "timed_out": rep.timed_out,
+                "all_ok": bool(rep.cases) and not (rep.not_passed - self.flaky) and not rep.timed_out,
+                "tail": "" if rep.all_passed else rep.raw_output[-1500:],
+            })
+
+        # Partition exact pytest node IDs for SWE-bench-style fail_to_pass.json & pass_to_pass.json
+        feat_file_set = set(feat_sel)
+        guards = guard_nodes or set()
+        feat_passing_nodes = sorted(
+            nid for nid, st in last_all_nodes.items()
+            if st == "passed" and nid.split("::", 1)[0] in feat_file_set
+        )
+        fail_to_pass_nodes = [nid for nid in feat_passing_nodes if nid not in guards]
+        pass_to_pass_nodes = sorted(
+            (set(self.baseline.stable_passing_nodes) | guards)
+            - set(fail_to_pass_nodes)
+        )
+
+        ok = all(r["all_ok"] for r in runs) and (bool(fail_to_pass_nodes) or not last_all_nodes)
+        if not all(r["all_ok"] for r in runs):
+            summary = f"reference fails: {runs[-1]['failing'][:5]}"
+        elif last_all_nodes and not fail_to_pass_nodes:
+            summary = "no fail_to_pass feature tests collected (all feature tests already passed at G1)"
+        else:
+            summary = (f"reference passes all tests in {len(runs)}/{len(runs)} runs "
+                       f"({len(fail_to_pass_nodes)} fail_to_pass, {len(pass_to_pass_nodes)} pass_to_pass)")
+        return self._gate(
+            "G2_reference", ok, summary, t,
+            runs=runs,
+            fail_to_pass=fail_to_pass_nodes,
+            pass_to_pass=pass_to_pass_nodes,
+        )
 
     def g3_mutation(self, draft: TaskDraft, ws: Path, starting: dict[str, str]) -> GateResult:
         t = time.monotonic()
@@ -212,7 +267,7 @@ class Validator:
 
     def g4_partials(self, draft: TaskDraft, ws: Path) -> GateResult:
         if not draft.partial_solutions:
-            return self._skip("G4_partial", "no partial solutions provided (LLM generates them in Phase 2)")
+            return self._skip("G4_partial", "no partial solutions provided")
         t = time.monotonic()
         feature_sel = list(draft.feature_test_files)
         outcome = self._run_variants(ws, feature_sel, list(draft.partial_solutions.items()), draft.solution_files)

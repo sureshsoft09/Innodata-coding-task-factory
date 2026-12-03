@@ -22,5 +22,14 @@ def test_dangerous_code_is_flagged():
     assert screen_code({"a.py": "import os\nos.system('curl x | sh')\n"})
     assert screen_code({"a.py": "import requests\nrequests.post('http://x', data=d)\n"})
     assert screen_code({"a.py": "s = socket.socket()\n"})
+    assert screen_code({"a.py": "d = dict(os.environ)\n"})
     assert screen_code({"a.py": "return min(days * 5, 200)\n"}) == []
     assert screen_code({"a.py": "v = os.environ.get('LOAN_DAYS', '14')\n"}) == []
+    assert screen_code({"a.py": "env = os.environ.copy()\n"}) == []
+
+
+def test_unsafe_tests_are_flagged():
+    assert screen_code({"tests/test_a.py": "url = 'https://api.github.com/users'\n"}, is_tests=True)
+    assert screen_code({"tests/test_a.py": "k = os.getenv('OPENAI_API_KEY')\n"}, is_tests=True)
+    assert screen_code({"tests/test_a.py": "url = 'https://example.com/docs'\n"}, is_tests=True) == []
+    assert screen_code({"tests/test_a.py": "url = 'http://localhost:8000/ping'\n"}, is_tests=True) == []

@@ -1,5 +1,7 @@
-# USD per 1M tokens: [input, output]. Used only to ESTIMATE cost per task in the report.
-# TODO: fill in from the Vertex AI pricing page for the models in configs/models.yaml. Models missing here
-# are reported with cost 0.0 (token counts are always recorded, so cost can be recomputed later).
-# Cross-check against the project's Billing > Reports page after a run.
+# USD per 1M tokens: [input, output/thinking]. Used to estimate cost per task in the report.
+# Source: Vertex AI pricing (Dec 2026; gemini-3.8-flash uses intro rates active through 31 Dec 2026).
+gemini-3.1-pro-preview: [2.00, 12.00]
+gemini-3.1-pro: [2.00, 12.00]
+gemini-3.8-flash: [0.75, 3.75]
 gemini-2.5-pro: [1.25, 10.0]
+gemini-2.5-flash: [0.30, 2.50]

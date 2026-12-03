@@ -43,13 +43,16 @@ def prepare_repo(cfg: RepoConfig, work_dir: Path) -> tuple[Path, str | None]:
 
 
 def build_image(cfg: RepoConfig, repo_dir: Path) -> str:
-    """Build the Docker image used for validation runs. TODO(P1-1): template + layer caching."""
+    """Build the Docker image used for validation runs."""
     tag = cfg.docker_image or f"taskfactory/{cfg.name}:base"
     dockerfile = repo_dir.parent / "Dockerfile.tf"
-    install = f"RUN {cfg.install_command}\n" if cfg.install_command else ""
+    install = cfg.install_command or "pip install --no-cache-dir pytest"
     dockerfile.write_text(
-        f"FROM python:{cfg.python_version}-slim\nWORKDIR /workspace\nCOPY . /workspace\n"
-        f"RUN pip install --no-cache-dir pytest\n{install}",
+        f"FROM python:{cfg.python_version}-slim\n"
+        f"WORKDIR /workspace\n"
+        f"RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git && rm -rf /var/lib/apt/lists/*\n"
+        f"COPY . /workspace\n"
+        f"RUN {install}\n",
         encoding="utf-8",
     )
     subprocess.run(["docker", "build", "-q", "-t", tag, "-f", str(dockerfile), str(repo_dir)], check=True)

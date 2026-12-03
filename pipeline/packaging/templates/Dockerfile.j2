@@ -1,6 +1,14 @@
-# Starting state for task {{ task_id }} (repo {{ repo }} @ {{ base_commit }}).
-# [VERIFY] working directory convention against the Harbor spec.
+# Harbor 0.25.x starting environment for {{ task_id }} ({{ repo }} @ {{ base_commit }}).
 FROM python:{{ python_version }}-slim
 WORKDIR /app
+{% if repo_url and base_commit != "n/a" %}
+RUN apt-get update -qq \
+    && apt-get install -y -qq --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone --quiet {{ repo_url }} /app \
+    && git -c advice.detachedHead=false checkout --quiet {{ base_commit }}
+RUN {{ install_command or "pip install --no-cache-dir pytest" }}
+{% else %}
 COPY repo/ /app/
 RUN pip install --no-cache-dir pytest{% if install_command %} && {{ install_command }}{% endif %}
+{% endif %}

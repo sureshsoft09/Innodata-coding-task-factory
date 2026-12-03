@@ -52,18 +52,29 @@ def new_workspace(src: Path, work_dir: Path, prefix: str) -> Path:
     return ws
 
 
-def unified_diff(before: dict[str, str], after: dict[str, str]) -> str:
-    """git-style unified diff for the files in `after` (new files diff against /dev/null)."""
+def unified_diff(before: dict[str, str], after: dict[str, str], *, context: int = 3) -> str:
+    """git-apply compatible unified diff for the files in `after` (new files diff against /dev/null)."""
     chunks: list[str] = []
     for rel in sorted(after):
         old = before.get(rel)
         new = after[rel]
         if old == new:
             continue
-        chunks.extend(difflib.unified_diff(
-            (old or "").splitlines(keepends=True), new.splitlines(keepends=True),
-            fromfile="/dev/null" if old is None else f"a/{rel}", tofile=f"b/{rel}",
+        old_txt = "" if old is None else (old if old.endswith("\n") else old + "\n")
+        new_txt = new if new.endswith("\n") else new + "\n"
+        diff_lines = list(difflib.unified_diff(
+            old_txt.splitlines(keepends=True),
+            new_txt.splitlines(keepends=True),
+            fromfile="/dev/null" if old is None else f"a/{rel}",
+            tofile=f"b/{rel}",
+            n=context,
         ))
+        if not diff_lines:
+            continue
+        chunks.append(f"diff --git a/{rel} b/{rel}\n")
+        if old is None:
+            chunks.append("new file mode 100644\n")
+        chunks.extend(diff_lines)
     return "".join(chunks)
 
 

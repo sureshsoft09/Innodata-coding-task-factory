@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, GateStatus, TaskDetail, TaskSummary } from "./api";
 
-const GATES = ["G0_structure", "G1_starting_state", "G2_reference", "G3_mutation", "G4_partial", "G5_clarity", "G6_agents"];
+const GATES = ["G0_structure", "G1_starting_state", "G2_reference", "G3_mutation", "G4_partial", "G5_clarity", "G5b_harbor", "G6_agents"];
 
 function Badge({ status }: { status?: GateStatus }) {
   return <span className={`badge ${status ?? "none"}`}>{status ?? "-"}</span>;
@@ -40,8 +40,8 @@ export default function App() {
 
       {metrics && (
         <section className="cards">
-          {["candidates", "shipped", "rejected", "yield", "mutation_kill_rate_mean"].map((k) => (
-            <div className="card" key={k}><div className="label">{k}</div><div className="value">{String(metrics[k])}</div></div>
+          {["candidates", "shipped", "rejected", "yield", "harbor_verified", "mutation_kill_rate_mean", "total_cost_usd"].map((k) => (
+            <div className="card" key={k}><div className="label">{k.replace(/_/g, " ")}</div><div className="value">{String(metrics[k] ?? "-")}</div></div>
           ))}
         </section>
       )}

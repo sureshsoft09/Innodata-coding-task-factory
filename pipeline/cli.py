@@ -53,6 +53,8 @@ def cmd_run(args) -> int:
         cfg.num_tasks = args.tasks
     if args.budget is not None:
         cfg.budget_usd = args.budget
+    if args.harbor:
+        cfg.require_harbor = True
     repo_cfg = load_repo_config(args.repo)
     client = _make_client(args.llm, cfg, repo_cfg.name) if args.llm and not args.drafts else None
     strategies = tuple(s.strip().upper() for s in args.strategies.split(","))
@@ -124,9 +126,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--drafts", help="folder of prepared drafts to validate (skips LLM generation)")
     r.add_argument("--executor", choices=["local", "docker"])
     r.add_argument("--llm", choices=["vertex", "litellm"], help="AI generation backend (omit with --drafts)")
-    r.add_argument("--strategies", default="S1,S2,S3,S4", help="comma list of S1..S4")
+    r.add_argument("--strategies", default="S2,S3", help="comma list of S1..S4 (official Track 1 uses S2,S3)")
     r.add_argument("--tasks", type=int, help="target number of shipped tasks (overrides config)")
     r.add_argument("--budget", type=float, help="LLM budget in USD (overrides config)")
+    r.add_argument("--harbor", action="store_true", help="require Harbor 0.25.x nop=0.0 and oracle=1.0 verification")
     r.set_defaults(func=cmd_run)
 
     lc = sub.add_parser("llm-check", help="one tiny model call to verify credentials and model ids")
