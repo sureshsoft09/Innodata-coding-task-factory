@@ -47,6 +47,64 @@ def compute_diversity(run_dir: Path, shipped: list[Evidence]) -> dict[str, float
     }
 
 
+def compute_agent_eval(shipped: list[Evidence]) -> dict | None:
+    """Aggregate G6 Harbor agent evaluation runs across shipped tasks."""
+    by_model: dict[str, list[tuple[Evidence, dict]]] = {}
+    evaluated_task_ids: set[str] = set()
+    for e in shipped:
+        g6 = next((g for g in e.gates if g.gate == "G6_agents"), None)
+        if not g6 or not isinstance(g6.details.get("runs"), list):
+            continue
+        for run in g6.details["runs"]:
+            label = f"{run.get('agent', '?')} ({run.get('model')})" if run.get("model") else str(run.get("agent", "?"))
+            by_model.setdefault(label, []).append((e, run))
+            evaluated_task_ids.add(e.task_id)
+    if not by_model:
+        return None
+
+    model_summaries: dict[str, dict] = {}
+    for label, entries in sorted(by_model.items()):
+        rewards = [r["reward"] for _, r in entries if r.get("reward") is not None]
+        solved = sum(1 for rv in rewards if rv >= 1.0 - 1e-6)
+        partial = sum(1 for rv in rewards if 0.0 < rv < 1.0 - 1e-6)
+        failed = sum(1 for rv in rewards if rv <= 0.0)
+        crashed = len(entries) - len(rewards)
+        by_diff: dict[str, dict] = {}
+        for diff in ("easy", "medium", "hard"):
+            d_entries = [(e, r) for e, r in entries if e.difficulty.value == diff]
+            if not d_entries:
+                continue
+            d_rewards = [r["reward"] for _, r in d_entries if r.get("reward") is not None]
+            d_solved = sum(1 for rv in d_rewards if rv >= 1.0 - 1e-6)
+            by_diff[diff] = {
+                "evaluated": len(d_entries),
+                "solved": d_solved,
+                "pass_at_1": round(d_solved / len(d_entries), 3),
+                "mean_reward": round(sum(d_rewards) / len(d_rewards), 3) if d_rewards else None,
+            }
+        model_summaries[label] = {
+            "evaluated": len(entries),
+            "solved": solved,
+            "partial": partial,
+            "failed": failed,
+            "crashed": crashed,
+            "pass_at_1": round(solved / len(entries), 3) if entries else 0.0,
+            "mean_reward": round(sum(rewards) / len(rewards), 3) if rewards else None,
+            "mean_duration_s": round(sum(r.get("duration_s", 0.0) for _, r in entries) / len(entries), 1),
+            "by_difficulty": by_diff,
+            "per_task": {
+                e.task_id: {
+                    "difficulty": e.difficulty.value,
+                    "category": e.category.value,
+                    "reward": r.get("reward"),
+                    "duration_s": r.get("duration_s"),
+                }
+                for e, r in entries
+            },
+        }
+    return {"evaluated_tasks": len(evaluated_task_ids), "by_model": model_summaries}
+
+
 def compute_metrics(evs: list[Evidence], run_dir: Path | None = None) -> dict:
     shipped = [e for e in evs if e.shipped]
     rejected_at = Counter()
@@ -79,6 +137,9 @@ def compute_metrics(evs: list[Evidence], run_dir: Path | None = None) -> dict:
     }
     if run_dir is not None:
         out["diversity"] = compute_diversity(run_dir, shipped)
+    agent_eval = compute_agent_eval(shipped)
+    if agent_eval is not None:
+        out["agent_eval"] = agent_eval
     return out
 
 
@@ -140,6 +201,28 @@ def _render_html(repo_name: str, metrics: dict, evs: list[Evidence]) -> str:
             f"<ul>{gitems}</ul>{reasons}</details>"
         )
 
+    agent_section = ""
+    agent_eval = metrics.get("agent_eval") or {}
+    if agent_eval.get("by_model"):
+        a_rows = []
+        for label, s in agent_eval["by_model"].items():
+            diff_str = ", ".join(
+                f"{d}: {v['solved']}/{v['evaluated']}" for d, v in (s.get("by_difficulty") or {}).items()
+            )
+            mr = f"{s['mean_reward']:.3f}" if s.get("mean_reward") is not None else "-"
+            a_rows.append(
+                f"<tr><td><b>{esc(label)}</b></td><td>{s['evaluated']}</td>"
+                f"<td>{s['solved']}</td><td>{s['partial']}</td><td>{s['failed']}</td>"
+                f"<td><b>{s['pass_at_1']:.0%}</b></td><td>{mr}</td><td>{esc(diff_str)}</td></tr>"
+            )
+        agent_section = (
+            "<h2>G6 Coding Agent Evaluation (Harbor 0.25)</h2>"
+            "<table><thead><tr><th>Agent / Model</th><th>Evaluated</th><th>Solved (1.0)</th>"
+            "<th>Partial</th><th>Failed (0.0)</th><th>Pass@1</th><th>Mean Reward</th>"
+            "<th>By Difficulty</th></tr></thead>"
+            f"<tbody>{''.join(a_rows)}</tbody></table>"
+        )
+
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Task Factory Report — {esc(repo_name)}</title>
 <style>
@@ -155,7 +238,7 @@ h1{{margin:0 0 .25rem}} .muted{{color:#64748b;font-size:.85rem}}
 .bar-label{{width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .bar-track{{flex:1;height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden}}
 .bar-fill{{height:100%;background:#2563eb}} .bar-val{{width:24px;text-align:right;font-weight:600}}
-table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;font-size:.88rem}}
+table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;font-size:.88rem;margin-bottom:1.25rem}}
 th,td{{padding:.55rem .6rem;border-bottom:1px solid #e2e8f0;text-align:left}} th{{background:#f1f5f9}}
 .b{{display:inline-block;padding:.15rem .45rem;border-radius:6px;font-size:.75rem;font-weight:600}}
 .b-pass{{background:#dcfce7;color:#166534}} .b-fail{{background:#fee2e2;color:#991b1b}}
@@ -172,6 +255,7 @@ summary{{cursor:pointer}} .err{{color:#991b1b}}
   {bars("Shipped by Difficulty", metrics["shipped_by_difficulty"])}
   {bars("Rejected at Gate", metrics["rejected_at_gate"])}
 </div>
+{agent_section}
 <h2>Task Gate Matrix</h2>
 <table><thead><tr><th>Task</th><th>Category</th><th>Strategy</th><th>Difficulty</th>{head_gates}<th>Status</th></tr></thead>
 <tbody>{''.join(rows_html)}</tbody></table>
@@ -206,6 +290,24 @@ def build_report(run_dir: Path, repo_name: str) -> dict:
         cells = [ICON[by[g].status] if g in by else "-" for g in GATES]
         lines.append(f"| {e.task_id} | {e.category.value} | {e.strategy.value} | " + " | ".join(cells)
                      + f" | {'YES' if e.shipped else 'no'} |")
+
+    agent_eval = metrics.get("agent_eval") or {}
+    if agent_eval.get("by_model"):
+        lines += [
+            "", "## G6 Coding Agent Evaluation (Harbor 0.25)", "",
+            "| Agent / Model | Evaluated | Solved (1.0) | Partial | Failed (0.0) | Pass@1 | Mean Reward | By Difficulty |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for label, s in agent_eval["by_model"].items():
+            diff_str = ", ".join(
+                f"{d}: {v['solved']}/{v['evaluated']}" for d, v in (s.get("by_difficulty") or {}).items()
+            )
+            mr = f"{s['mean_reward']:.3f}" if s.get("mean_reward") is not None else "-"
+            lines.append(
+                f"| {label} | {s['evaluated']} | {s['solved']} | {s['partial']} | "
+                f"{s['failed']} | {s['pass_at_1']:.0%} | {mr} | {diff_str} |"
+            )
+
     lines += ["", "## Details", ""]
     for e in evs:
         lines.append(f"### {e.task_id}: {e.title} ({'SHIPPED' if e.shipped else 'REJECTED'})")

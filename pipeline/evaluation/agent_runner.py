@@ -13,7 +13,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from ..models import GateResult, GateStatus
+from ..models import Evidence, GateResult, GateStatus
 
 
 def harbor_available() -> bool:
@@ -55,16 +55,27 @@ def run_harbor_lint(task_dir: Path) -> list[dict]:
         return []
 
 
-def run_agent(task_dir: Path, agent: str, model: str | None, out_dir: Path, timeout_s: int = 900) -> dict:
+def run_agent(
+    task_dir: Path,
+    agent: str,
+    model: str | None,
+    out_dir: Path,
+    timeout_s: int = 900,
+    extra_args: list[str] | None = None,
+) -> dict:
     if not harbor_available():
         raise RuntimeError("Harbor CLI not found. Install `pip install \"harbor==0.25.*\"` and ensure Docker is running.")
-    job_dir = out_dir / f"{task_dir.name}__{agent}"
+    model_slug = (model or "default").replace("/", "_").replace(":", "_")
+    run_key = f"{task_dir.name}__{agent}__{model_slug}" if model else f"{task_dir.name}__{agent}"
+    job_dir = out_dir / run_key
     if job_dir.exists():
         shutil.rmtree(job_dir)
     job_dir.mkdir(parents=True, exist_ok=True)
     cmd = ["harbor", "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(job_dir), "--no-delete", "-y"]
     if model:
         cmd += ["-m", model]
+    if extra_args:
+        cmd += list(extra_args)
     t0 = time.monotonic()
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
@@ -84,8 +95,69 @@ def run_agent(task_dir: Path, agent: str, model: str | None, out_dir: Path, time
         "stdout_tail": out[-3000:],
         "stderr_tail": err[-3000:],
     }
-    (out_dir / f"{task_dir.name}__{agent}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (out_dir / f"{run_key}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
+
+
+def record_g6_results(run_dir: Path, results: list[dict]) -> int:
+    """Write G6_agents GateResult entries into output/<repo>/evidence/<task_id>.json."""
+    by_task: dict[str, list[dict]] = {}
+    for r in results:
+        by_task.setdefault(r["task"], []).append(r)
+
+    updated = 0
+    ev_dir = run_dir / "evidence"
+    for task_id, runs in by_task.items():
+        ev_path = ev_dir / f"{task_id}.json"
+        if not ev_path.exists():
+            continue
+        ev = Evidence(**json.loads(ev_path.read_text(encoding="utf-8")))
+        clean_runs = [
+            {
+                "agent": r["agent"],
+                "model": r.get("model"),
+                "reward": r.get("reward"),
+                "timed_out": bool(r.get("timed_out")),
+                "returncode": r.get("returncode"),
+                "duration_s": r.get("duration_s", 0.0),
+            }
+            for r in runs
+        ]
+        # Merge with any previously recorded runs for different (agent, model) pairs
+        existing_gate = next((g for g in ev.gates if g.gate == "G6_agents"), None)
+        merged_runs: dict[tuple[str, str | None], dict] = {}
+        if existing_gate and isinstance(existing_gate.details.get("runs"), list):
+            for prev in existing_gate.details["runs"]:
+                merged_runs[(prev.get("agent", ""), prev.get("model"))] = prev
+        for cur in clean_runs:
+            merged_runs[(cur["agent"], cur["model"])] = cur
+        all_runs = list(merged_runs.values())
+
+        valid_rewards = [r["reward"] for r in all_runs if r["reward"] is not None]
+        mean_r = round(sum(valid_rewards) / len(valid_rewards), 3) if valid_rewards else None
+        parts = []
+        for r in all_runs:
+            label = f"{r['agent']}({r['model']})" if r.get("model") else r["agent"]
+            rv = r["reward"]
+            if rv is None:
+                parts.append(f"{label}=crash")
+            else:
+                tag = "SOLVED" if rv >= 1.0 - 1e-6 else ("PARTIAL" if rv > 0 else "FAILED")
+                parts.append(f"{label}={rv:.2f} [{tag}]")
+
+        g6 = GateResult(
+            gate="G6_agents",
+            status=GateStatus.PASS if valid_rewards else GateStatus.FAIL,
+            summary="; ".join(parts),
+            details={"runs": all_runs, "mean_reward": mean_r},
+            duration_s=round(sum(r.get("duration_s", 0.0) for r in all_runs), 2),
+        )
+        ev.gates = [g6 if g.gate == "G6_agents" else g for g in ev.gates]
+        if not any(g.gate == "G6_agents" for g in ev.gates):
+            ev.gates.append(g6)
+        ev_path.write_text(ev.model_dump_json(indent=2), encoding="utf-8")
+        updated += 1
+    return updated
 
 
 def verify_task_with_harbor(task_dir: Path, out_dir: Path, timeout_s: int = 900) -> GateResult:

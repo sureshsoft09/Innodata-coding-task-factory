@@ -107,12 +107,38 @@ def cmd_report(args) -> int:
 
 
 def cmd_evaluate(args) -> int:
-    from .evaluation.agent_runner import run_agent
+    from .evaluation.agent_runner import record_g6_results, run_agent
+    from .reporting import build_report
 
-    tasks_dir = Path(args.output) / args.name / "tasks"
-    out_dir = Path(args.output) / args.name / "agent_runs"
-    for task_dir in sorted(p for p in tasks_dir.iterdir() if p.is_dir())[: args.limit]:
-        print(json.dumps(run_agent(task_dir, args.agent, args.model, out_dir), indent=2)[:500])
+    _load_env()
+    run_dir = Path(args.output) / args.name
+    tasks_dir = run_dir / "tasks"
+    out_dir = run_dir / "agent_runs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    task_dirs = sorted(p for p in tasks_dir.iterdir() if p.is_dir())
+    if args.task:
+        want = set(args.task)
+        task_dirs = [p for p in task_dirs if p.name in want]
+    task_dirs = task_dirs[: args.limit]
+    results = []
+    for task_dir in task_dirs:
+        res = run_agent(
+            task_dir,
+            args.agent,
+            args.model,
+            out_dir,
+            timeout_s=args.timeout,
+            extra_args=args.extra_arg,
+        )
+        results.append(res)
+        print(json.dumps(
+            {k: res[k] for k in ("task", "agent", "model", "reward", "returncode", "timed_out", "duration_s")},
+            indent=2,
+        ), flush=True)
+    if results and args.agent not in ("nop", "oracle"):
+        updated = record_g6_results(run_dir, results)
+        metrics = build_report(run_dir, args.name)
+        print(json.dumps({"updated_evidence": updated, "agent_eval": metrics.get("agent_eval")}, indent=2), flush=True)
     return 0
 
 
@@ -152,9 +178,12 @@ def main(argv: list[str] | None = None) -> int:
 
     e = sub.add_parser("evaluate", help="run an AI agent on shipped tasks via Harbor (gate G6)")
     e.add_argument("--name", required=True)
-    e.add_argument("--agent", default="oracle")
+    e.add_argument("--agent", default="terminus-2")
     e.add_argument("--model")
+    e.add_argument("--task", action="append", help="specific task_id to evaluate (repeatable)")
     e.add_argument("--limit", type=int, default=10)
+    e.add_argument("--timeout", type=int, default=600)
+    e.add_argument("--extra-arg", action="append", help="extra CLI arg forwarded to `harbor run` (repeatable)")
     e.add_argument("--output", default="output")
     e.set_defaults(func=cmd_evaluate)
 

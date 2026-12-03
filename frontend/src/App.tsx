@@ -46,6 +46,30 @@ export default function App() {
         </section>
       )}
 
+      {Boolean(metrics?.agent_eval && (metrics.agent_eval as { by_model?: Record<string, unknown> }).by_model) && (
+        <section>
+          <h2>G6 Coding Agent Evaluation (Harbor 0.25)</h2>
+          <table>
+            <thead>
+              <tr><th>Agent / Model</th><th>Evaluated</th><th>Solved (1.0)</th><th>Partial</th><th>Failed (0.0)</th><th>Pass@1</th><th>Mean Reward</th></tr>
+            </thead>
+            <tbody>
+              {Object.entries((metrics!.agent_eval as { by_model: Record<string, Record<string, number>> }).by_model).map(([label, s]) => (
+                <tr key={label}>
+                  <td><b>{label}</b></td>
+                  <td>{s.evaluated}</td>
+                  <td>{s.solved}</td>
+                  <td>{s.partial}</td>
+                  <td>{s.failed}</td>
+                  <td><b>{Math.round((s.pass_at_1 ?? 0) * 100)}%</b></td>
+                  <td>{s.mean_reward ?? "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       <section>
         <table>
           <thead>
