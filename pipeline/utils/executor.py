@@ -57,9 +57,12 @@ class DockerExecutor:
         self.network = network
 
     def run(self, cmd: list[str], cwd: Path, timeout_s: int) -> ExecResult:
+        user_flags: list[str] = []
+        if hasattr(os, "getuid") and hasattr(os, "getgid"):
+            user_flags = ["-u", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp"]
         docker_cmd = [
             "docker", "run", "--rm", f"--network={self.network}", f"--cpus={self.cpus}",
-            f"--memory={self.memory}", "-v", f"{Path(cwd).resolve()}:/workspace", "-w", "/workspace",
+            f"--memory={self.memory}", *user_flags, "-v", f"{Path(cwd).resolve()}:/workspace", "-w", "/workspace",
             "-e", "PYTHONDONTWRITEBYTECODE=1", self.image, *cmd,
         ]
         return _run(docker_cmd, None, timeout_s)
