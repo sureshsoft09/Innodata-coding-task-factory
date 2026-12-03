@@ -99,6 +99,93 @@ def run_agent(
     return result
 
 
+def import_harbor_job(job_dir: Path, run_dir: Path, agent: str, model: str | None) -> list[dict]:
+    """Import per-trial results from a Harbor 0.25 dataset job directory into agent_runs/ and evidence/."""
+    from datetime import datetime
+
+    out_dir = run_dir / "agent_runs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model_slug = (model or "default").replace("/", "_").replace(":", "_")
+    results: list[dict] = []
+
+    # Locate trial directories (each has config.json + verifier/ or result.json)
+    trial_dirs = sorted(
+        {p.parent for p in job_dir.rglob("trial.log")}
+        | {p.parent for p in job_dir.rglob("result.json") if p.parent != job_dir and (p.parent / "config.json").exists()}
+    )
+    known_tasks = sorted(p.stem for p in (run_dir / "evidence").glob("*.json"))
+
+    for tdir in trial_dirs:
+        if "__" not in tdir.name:
+            continue
+        prefix = tdir.name.rsplit("__", 1)[0]
+        task_id: str | None = None
+        cfg_file = tdir / "config.json"
+        if cfg_file.exists():
+            try:
+                cfg_data = json.loads(cfg_file.read_text(encoding="utf-8"))
+                tpath = ((cfg_data.get("task") or {}).get("path") or "").rstrip("/\\")
+                if tpath:
+                    cand = Path(tpath).name
+                    if cand in known_tasks:
+                        task_id = cand
+            except Exception:
+                pass
+        if task_id is None:
+            if prefix in known_tasks:
+                task_id = prefix
+            else:
+                matches = [k for k in known_tasks if k.startswith(prefix)]
+                if len(matches) == 1:
+                    task_id = matches[0]
+        if task_id is None:
+            continue
+        reward = _find_reward(tdir)
+        duration_s = 0.0
+        cost_usd = None
+        in_tok = None
+        out_tok = None
+        exc_type = None
+        t_res = tdir / "result.json"
+        if t_res.exists():
+            try:
+                data = json.loads(t_res.read_text(encoding="utf-8"))
+                sa, fa = data.get("started_at"), data.get("finished_at")
+                if sa and fa:
+                    duration_s = round(
+                        (datetime.fromisoformat(fa.replace("Z", "+00:00")) - datetime.fromisoformat(sa.replace("Z", "+00:00"))).total_seconds(),
+                        2,
+                    )
+                ar = data.get("agent_result") or {}
+                cost_usd = ar.get("cost_usd")
+                in_tok = ar.get("n_input_tokens")
+                out_tok = ar.get("n_output_tokens")
+                ei = data.get("exception_info") or {}
+                exc_type = ei.get("exception_type") if isinstance(ei, dict) else None
+            except Exception:
+                pass
+        res = {
+            "task": task_id,
+            "agent": agent,
+            "model": model,
+            "reward": reward,
+            "returncode": 0 if exc_type is None else 1,
+            "timed_out": exc_type == "AgentTimeoutError",
+            "exception": exc_type,
+            "duration_s": duration_s,
+            "cost_usd": cost_usd,
+            "n_input_tokens": in_tok,
+            "n_output_tokens": out_tok,
+            "trial_dir": tdir.name,
+        }
+        results.append(res)
+        (out_dir / f"{task_id}__{agent}__{model_slug}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+
+    if results:
+        record_g6_results(run_dir, results)
+    return results
+
+
 def record_g6_results(run_dir: Path, results: list[dict]) -> int:
     """Write G6_agents GateResult entries into output/<repo>/evidence/<task_id>.json."""
     by_task: dict[str, list[dict]] = {}
@@ -120,6 +207,9 @@ def record_g6_results(run_dir: Path, results: list[dict]) -> int:
                 "timed_out": bool(r.get("timed_out")),
                 "returncode": r.get("returncode"),
                 "duration_s": r.get("duration_s", 0.0),
+                "cost_usd": r.get("cost_usd"),
+                "n_input_tokens": r.get("n_input_tokens"),
+                "n_output_tokens": r.get("n_output_tokens"),
             }
             for r in runs
         ]
