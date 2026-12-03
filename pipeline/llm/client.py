@@ -29,15 +29,32 @@ __all__ = ["LLMClient", "VertexClient", "LiteLLMClient", "FakeClient", "BudgetEx
 
 
 def parse_json(text: str) -> dict:
-    """Parse a JSON object from model output (tolerates ```json fences and leading prose)."""
+    """Parse a JSON object from model output (tries raw JSON first so inner ``` code blocks don't confuse it)."""
     text = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.*?)```", text, flags=re.DOTALL)
-    if fence:
-        text = fence.group(1).strip()
+    if text.startswith("{"):
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+    # Only strip outer markdown code fences if the whole reply is wrapped in a fence
+    outer = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, flags=re.DOTALL)
+    if outer:
+        text = outer.group(1).strip()
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end == -1:
         raise ValueError("no JSON object in model output")
-    return json.loads(text[start:end + 1])
+    obj = json.loads(text[start:end + 1])
+    if not isinstance(obj, dict):
+        raise ValueError("top-level JSON value is not an object")
+    return obj
 
 
 class LLMClient:

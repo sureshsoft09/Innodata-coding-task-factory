@@ -47,16 +47,34 @@ def repair_draft(draft: TaskDraft, gates: list[GateResult], client: LLMClient,
         merged_base = {**base, **upd.solution_files}
         try:
             changes = apply_model_changes(data, merged_base, tests=False)
-        except ValueError:
-            return draft, "reject"
+        except ValueError as exc:
+            retry_data = client.complete_json(
+                "repair", prompt("repair"),
+                user + f"\n\nYour previous `edits` failed to apply: {exc}. "
+                       "Copy the exact `old` lines verbatim or return full `files`.",
+                task_id=draft.candidate.task_id, stage="repair",
+            )
+            try:
+                changes = apply_model_changes(retry_data, merged_base, tests=False)
+            except ValueError:
+                return draft, "reject"
         if not changes:
             return draft, "reject"
         upd.solution_files = {**upd.solution_files, **changes}
     elif target == "tests":
         try:
             changes = apply_model_changes(data, upd.feature_test_files, tests=True)
-        except ValueError:
-            return draft, "reject"
+        except ValueError as exc:
+            retry_data = client.complete_json(
+                "repair", prompt("repair"),
+                user + f"\n\nYour previous test `edits` failed to apply: {exc}. "
+                       "Return the full updated test file in `files`.",
+                task_id=draft.candidate.task_id, stage="repair",
+            )
+            try:
+                changes = apply_model_changes(retry_data, upd.feature_test_files, tests=True)
+            except ValueError:
+                return draft, "reject"
         if not changes:
             return draft, "reject"
         upd.feature_test_files = {**upd.feature_test_files, **changes}

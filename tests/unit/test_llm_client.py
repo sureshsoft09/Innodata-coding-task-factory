@@ -9,6 +9,9 @@ from pipeline.planning.strategies.llm_common import ask_planner
 def test_parse_json_handles_fences_and_prose():
     assert parse_json('Sure!\n```json\n{"a": 1}\n```') == {"a": 1}
     assert parse_json('{"a": {"b": [1, 2]}}') == {"a": {"b": [1, 2]}}
+    # Regression test: valid JSON containing markdown ```python code blocks must NOT be truncated
+    md_json = '{"instruction": "# Title\\n```python\\nclick.option(\\"--x\\")\\n```\\nDone."}'
+    assert "click.option" in parse_json(md_json)["instruction"]
     with pytest.raises(ValueError):
         parse_json("no json here")
 
