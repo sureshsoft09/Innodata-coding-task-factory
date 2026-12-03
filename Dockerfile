@@ -8,7 +8,11 @@ FROM python:3.12-slim
 
 WORKDIR /app
 RUN apt-get update -qq \
-    && apt-get install -y -qq --no-install-recommends git curl ca-certificates docker.io \
+    && apt-get install -y -qq --no-install-recommends git less curl ca-certificates docker.io \
+    && (apt-get install -y -qq --no-install-recommends docker-compose-v2 docker-buildx 2>/dev/null \
+        || (mkdir -p /usr/local/lib/docker/cli-plugins \
+            && curl -fsSL https://github.com/docker/compose/releases/download/v2.32.4/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose \
+            && chmod +x /usr/local/lib/docker/cli-plugins/docker-compose)) \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml README.md ./

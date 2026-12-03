@@ -6,7 +6,7 @@ if [ -f "$MARKER" ]; then echo "TASKFACTORY_SETUP: already done"; exit 0; fi
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y --no-install-recommends docker.io git python3 python3-venv python3-pip make curl ca-certificates
+apt-get install -y --no-install-recommends docker.io docker-compose-v2 docker-buildx git python3 python3-venv python3-pip make curl ca-certificates
 systemctl enable --now docker
 
 # let every human login user run docker without sudo (users created later by `gcloud compute ssh` get it
