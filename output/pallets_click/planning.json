@@ -1,0 +1,355 @@
+{
+  "proposed": 18,
+  "unsafe_rejected": [],
+  "duplicates_rejected": [],
+  "selected": [
+    "add-step-validation-to-i-c2-0001",
+    "support-unambiguous-part-c5-0002",
+    "add-ema-smoothing-to-pro-c1-0003",
+    "preserve-explicit-newlin-c4-0005",
+    "limit-retries-for-confir-c8-0006",
+    "support-dynamic-evaluati-c7-0008",
+    "limit-maximum-command-in-c6-0009",
+    "add-memoization-decorato-c10-0017",
+    "refactor-type-conversion-c11-0018",
+    "enforce-a-maximum-limit--c2-0007",
+    "support-mutually-exclusi-c1-0012",
+    "add-export-and-import-co-c4-0013",
+    "implement-feature-flags--c8-0015",
+    "add-datetimerange-parame-c2-0010",
+    "allow-disabling-automati-c5-0004",
+    "add-print-table-terminal-c5-0016",
+    "add-role-based-permissio-c7-0011",
+    "add-branch-and-checkout--c6-0014"
+  ],
+  "candidates": [
+    {
+      "task_id": "add-step-validation-to-i-c2-0001",
+      "title": "Add step validation to IntRange",
+      "strategy": "S2_rule_mutation",
+      "category": "C2_validation",
+      "difficulty": "easy",
+      "rules": [
+        "Add `step` parameter to `IntRange` constructor (default `None`).",
+        "If `step` is provided but `min` is `None`, raise `TypeError(\"step requires a minimum value\")` in `__init__`.",
+        "In `convert`, if `step` is provided, validate that `(value - self.min) % self.step == 0`.",
+        "If the step check fails, call `self.fail(f\"{value} is not a valid step. Must be a multiple of {self.step} from {self.min}.\", param, ctx)`."
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Extends existing numeric range validation to support stepped intervals (e.g. only even numbers, or 15-minute intervals), a common requirement for CLIs."
+    },
+    {
+      "task_id": "support-unambiguous-part-c5-0002",
+      "title": "Support unambiguous partial matches in Choice",
+      "strategy": "S2_rule_mutation",
+      "category": "C5_search_filter_sort",
+      "difficulty": "medium",
+      "rules": [
+        "Add `partial_match` parameter to `Choice.__init__` (default `False`).",
+        "In `convert`, if the value is not an exact match but `partial_match=True`, find all choices that start with the input `value` (respecting `case_sensitive`).",
+        "If exactly one choice matches, return it as the successful conversion.",
+        "If multiple choices match, raise a validation error via `self.fail` with message: `\"'{value}' is ambiguous. Possible matches: {matches}\"` (where `{matches}` is a comma-separated list of matching choices)."
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Enables user-friendly CLI behaviour similar to git or svn, where users can type a unique prefix of a command or option choice instead of the full word."
+    },
+    {
+      "task_id": "add-ema-smoothing-to-pro-c1-0003",
+      "title": "Add EMA smoothing to ProgressBar ETA calculation",
+      "strategy": "S2_rule_mutation",
+      "category": "C1_business_rule",
+      "difficulty": "medium",
+      "rules": [
+        "Add `eta_smoothing` parameter to `progressbar` and `ProgressBar.__init__` (default `0.0`).",
+        "If `eta_smoothing` is not between `0.0` and `1.0`, raise `ValueError(\"eta_smoothing must be between 0.0 and 1.0\")`.",
+        "In `ProgressBar.make_step`, track the time taken for the current step using a new `last_step_time` attribute.",
+        "Update a new `avg_time_per_iteration` attribute using the exponential moving average formula: `eta_smoothing * current_step_time + (1 - eta_smoothing) * avg_time_per_iteration`.",
+        "Modify the `time_per_iteration` property to return `avg_time_per_iteration` if `eta_smoothing > 0`, ensuring ETA adapts faster to speed changes."
+      ],
+      "target_files": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Progress bars often suffer from inaccurate ETAs when processing speeds change drastically. EMA smoothing is a standard business rule to solve this."
+    },
+    {
+      "task_id": "preserve-explicit-newlin-c4-0005",
+      "title": "Preserve explicit newlines when wrapping text",
+      "strategy": "S2_rule_mutation",
+      "category": "C4_transformation",
+      "difficulty": "easy",
+      "rules": [
+        "Add `preserve_newlines` parameter to `wrap_text` (default `False`).",
+        "If `preserve_newlines=True`, split the input text by single newlines `\\n` before wrapping.",
+        "Wrap each resulting line individually to the specified width.",
+        "Join the wrapped lines with newlines, ensuring manual line breaks are not destroyed by the text wrapper."
+      ],
+      "target_files": [
+        "src/click/formatting.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Help text formatters often destroy manual line breaks (like lists or code blocks) unless explicitly configured to preserve them."
+    },
+    {
+      "task_id": "limit-retries-for-confir-c8-0006",
+      "title": "Limit retries for confirmation prompts",
+      "strategy": "S2_rule_mutation",
+      "category": "C8_configuration",
+      "difficulty": "medium",
+      "rules": [
+        "Add `confirmation_retries` parameter to `prompt` (default `None`).",
+        "When `confirmation_prompt=True`, if the user input does not match the confirmation, decrement the retries counter.",
+        "If the retries counter reaches 0 and inputs still do not match, raise `click.Abort()`.",
+        "If `confirmation_retries` is `None`, loop indefinitely (existing behaviour)."
+      ],
+      "target_files": [
+        "src/click/termui.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Infinite prompt loops can trap users or automated scripts. Allowing a retry limit is a standard safety configuration."
+    },
+    {
+      "task_id": "support-dynamic-evaluati-c7-0008",
+      "title": "Support dynamic evaluation of command visibility",
+      "strategy": "S2_rule_mutation",
+      "category": "C7_permissions",
+      "difficulty": "medium",
+      "rules": [
+        "Allow `Command.hidden` to be either a boolean or a callable that takes a `Context` and returns a boolean.",
+        "In `Group.format_commands`, evaluate `cmd.hidden(ctx)` if it is callable to determine whether to skip showing the command in help output.",
+        "In `Command.to_info_dict`, evaluate `self.hidden(ctx)` if it is callable, ensuring the serialized info dict contains the resolved boolean."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Enables role-based access control (RBAC) in CLIs, allowing commands to be hidden dynamically based on the current user's permissions or environment."
+    },
+    {
+      "task_id": "limit-maximum-command-in-c6-0009",
+      "title": "Limit maximum command invocations per Context",
+      "strategy": "S2_rule_mutation",
+      "category": "C6_state_machine",
+      "difficulty": "easy",
+      "rules": [
+        "Add `max_invocations` parameter to `Context.__init__` (default `None`).",
+        "Initialize `self.invocation_count = 0` in `Context.__init__`.",
+        "In `Context.invoke`, increment `self.invocation_count` by 1.",
+        "If `max_invocations` is set and `self.invocation_count > self.max_invocations`, raise `RuntimeError(\"Maximum command invocations exceeded\")`."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Prevents infinite recursion or runaway execution in complex CLI applications that programmatically invoke commands (e.g. REPLs or macro systems)."
+    },
+    {
+      "task_id": "add-memoization-decorato-c10-0017",
+      "title": "Add memoization decorator for shell completion",
+      "strategy": "S3_extension_point",
+      "category": "C10_caching",
+      "difficulty": "medium",
+      "rules": [
+        "Add a `memoize_completion` decorator in `src/click/shell_completion.py`.",
+        "The decorator wraps a completion function with signature `(ctx, param, incomplete)`.",
+        "It must use `ctx.meta.setdefault('completion_cache', {})` to store cached results.",
+        "The cache key must be the tuple `(param.name, incomplete)`.",
+        "If the key exists in the cache, return the cached list; otherwise, call the wrapped function, store the result, and return it."
+      ],
+      "target_files": [
+        "src/click/shell_completion.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Shell completions can be expensive (e.g. network calls or DB queries). Providing a built-in memoization decorator tied to the context lifecycle prevents redundant work."
+    },
+    {
+      "task_id": "refactor-type-conversion-c11-0018",
+      "title": "Refactor type conversion to use a pluggable registry",
+      "strategy": "S3_extension_point",
+      "category": "C11_architecture_refactor",
+      "difficulty": "hard",
+      "rules": [
+        "Extract the hardcoded Python-type-to-ParamType mapping in `click.types.convert_type` into a module-level dictionary `TYPE_REGISTRY`.",
+        "Refactor `convert_type(ty, default)` to look up `ty` in `TYPE_REGISTRY` before falling back to existing logic for `ParamType` instances or callables.",
+        "Add a public function `register_type(python_type, param_type)` that adds or overwrites a mapping in `TYPE_REGISTRY`.",
+        "The refactoring must preserve all existing default type mappings (e.g., `int` to `INT`, `str` to `STRING`, `bool` to `BOOL`)."
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Currently, mapping Python types to Click types is hardcoded. Refactoring this into a registry enables developers to register custom types globally without modifying core code."
+    },
+    {
+      "task_id": "enforce-a-maximum-limit--c2-0007",
+      "title": "Enforce a maximum limit on multiple options",
+      "strategy": "S2_rule_mutation",
+      "category": "C2_validation",
+      "difficulty": "easy",
+      "rules": [
+        "Add `max_multiple` parameter to `Option.__init__` (default `None`).",
+        "If `max_multiple` is not `None` but `multiple` is `False`, raise `TypeError(\"max_multiple requires multiple=True\")`.",
+        "In `Option.consume_value`, after extracting the values, if `len(value) > self.max_multiple`, raise `BadOptionUsage`.",
+        "The error message must be: `\"Option '{name}' can be provided at most {max_multiple} times.\"`."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Unbounded multiple options (e.g. `-v -v -v -v...`) can lead to resource exhaustion or meaningless inputs. Bounding them is a common validation rule."
+    },
+    {
+      "task_id": "support-mutually-exclusi-c1-0012",
+      "title": "Support mutually exclusive options in Commands",
+      "strategy": "S3_extension_point",
+      "category": "C1_business_rule",
+      "difficulty": "medium",
+      "rules": [
+        "Modify `click.Command.__init__` to accept `mutually_exclusive: list[tuple[str, ...]] = None`.",
+        "In `Command.invoke` (or `make_context` after parameter parsing), iterate over each group in `mutually_exclusive`.",
+        "Count how many parameters in the group have a source other than `ParameterSource.DEFAULT` (using `ctx.get_parameter_source(name)`).",
+        "If more than one parameter in a group is provided, raise `click.exceptions.UsageError(\"Options {param1} and {param2} are mutually exclusive.\")` formatting the first two violating parameter names."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Mutually exclusive options (e.g. `--json` vs `--csv`) are a standard CLI pattern. Implementing this at the Command level ensures consistent validation and error reporting."
+    },
+    {
+      "task_id": "add-export-and-import-co-c4-0013",
+      "title": "Add export and import commands for aliases",
+      "strategy": "S3_extension_point",
+      "category": "C4_transformation",
+      "difficulty": "medium",
+      "rules": [
+        "Add an `export` command to `examples/aliases/aliases.py` that takes a `filename` argument and writes `config.aliases` to it as JSON: `{\"aliases\": {\"alias\": \"cmd\", ...}}`.",
+        "Add an `import` command that takes a `filename` argument and reads the JSON file.",
+        "If the JSON does not contain the `\"aliases\"` key, the `import` command must raise `click.ClickException(\"Invalid JSON format: missing 'aliases' key.\")`.",
+        "The `import` command must update `config.aliases` with the imported data and save it by calling `config.write_config(config_file)` (accepting a `--config_file` option with default `\"aliases.ini\"`)."
+      ],
+      "target_files": [
+        "examples/aliases/aliases.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Users often want to share or backup configurations. Adding JSON export/import to the aliases example demonstrates data transformation and file handling."
+    },
+    {
+      "task_id": "implement-feature-flags--c8-0015",
+      "title": "Implement feature flags for commands and options",
+      "strategy": "S3_extension_point",
+      "category": "C8_configuration",
+      "difficulty": "medium",
+      "rules": [
+        "Modify `click.Option.__init__` and `click.Command.__init__` to accept a `feature_flag: str = None` argument.",
+        "Modify `click.Context.__init__` to accept `active_feature_flags: set[str] = None`, defaulting to an empty set if None.",
+        "In `Command.get_params`, omit any option where `feature_flag` is set but is not present in `ctx.active_feature_flags`.",
+        "In `Group.list_commands`, omit any command where `feature_flag` is set but is not present in `ctx.active_feature_flags`."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Feature flags allow teams to ship dark features. Integrating this into Click's core ensures that disabled features are completely hidden from help and parsing."
+    },
+    {
+      "task_id": "add-datetimerange-parame-c2-0010",
+      "title": "Add DateTimeRange parameter type",
+      "strategy": "S3_extension_point",
+      "category": "C2_validation",
+      "difficulty": "easy",
+      "rules": [
+        "Create a `DateTimeRange` class in `src/click/types.py` inheriting from `click.DateTime`.",
+        "`__init__` must accept `min`, `max`, `min_open=False`, `max_open=False`, and `formats=None`.",
+        "The `convert` method must call `super().convert()` to parse the datetime, then validate it against the `min` and `max` limits (respecting open/closed boundaries).",
+        "If validation fails, it must raise `self.fail()` with the exact message `\"{value} is earlier than {min}.\"` or `\"{value} is later than {max}.\"`."
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "A common requirement is to restrict dates to a specific range (e.g. past dates only, or within a billing period). Extending the existing DateTime type fits the architecture perfectly."
+    },
+    {
+      "task_id": "allow-disabling-automati-c5-0004",
+      "title": "Allow disabling automatic sorting of Group commands",
+      "strategy": "S2_rule_mutation",
+      "category": "C5_search_filter_sort",
+      "difficulty": "easy",
+      "rules": [
+        "Add `sort_commands` parameter to `Group.__init__` (default `True`).",
+        "Store it as an attribute `self.sort_commands`.",
+        "Modify `Group.list_commands` to return `list(self.commands)` (preserving insertion order) if `sort_commands` is `False`.",
+        "If `sort_commands` is `True`, return `sorted(self.commands)` (the existing default behaviour)."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Currently, Click always sorts commands alphabetically in help pages. Allowing insertion order gives developers control over logical grouping."
+    },
+    {
+      "task_id": "add-print-table-terminal-c5-0016",
+      "title": "Add print_table terminal UI helper",
+      "strategy": "S3_extension_point",
+      "category": "C5_search_filter_sort",
+      "difficulty": "easy",
+      "rules": [
+        "Add `print_table(data, headers, sort_by=None, reverse=False, max_rows=None)` to `src/click/termui.py`.",
+        "`data` is an iterable of dictionaries, and `headers` is a list of string keys.",
+        "If `sort_by` is provided, sort the data by that key (ascending by default, descending if `reverse` is True).",
+        "If `max_rows` is provided, truncate the data to `max_rows` items after sorting.",
+        "Format the table using `click.formatting.measure_table` to align columns and print it using `click.echo`, with the headers as the first row."
+      ],
+      "target_files": [
+        "src/click/termui.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "Printing tabular data is a very common CLI task. This helper combines sorting, filtering (truncation), and formatting using Click's existing internal table measurement."
+    },
+    {
+      "task_id": "add-role-based-permissio-c7-0011",
+      "title": "Add role-based permissions to Commands",
+      "strategy": "S3_extension_point",
+      "category": "C7_permissions",
+      "difficulty": "medium",
+      "rules": [
+        "Modify `click.Command.__init__` to accept a `roles: list[str] = None` argument.",
+        "In `Command.invoke`, if `self.roles` is set, retrieve the user's roles from `ctx.meta.get('roles', [])`.",
+        "If there is no intersection between `self.roles` and the user's roles, raise `click.exceptions.ClickException(\"Permission denied: missing required role.\")`.",
+        "Modify `click.Group.list_commands` to omit commands where `roles` is set but the user lacks permission, effectively hiding them from the help menu."
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "CLI tools often have admin-only commands. Adding a native roles check that integrates with the help system (hiding unauthorized commands) is a highly requested extension."
+    },
+    {
+      "task_id": "add-branch-and-checkout--c6-0014",
+      "title": "Add branch and checkout state machine to repo example",
+      "strategy": "S3_extension_point",
+      "category": "C6_state_machine",
+      "difficulty": "medium",
+      "rules": [
+        "Update `Repo.__init__` in `examples/repo/repo.py` to initialize `self.branches = {'main': []}` and `self.current_branch = 'main'`.",
+        "Add a `branch <name>` command: creates a new branch if it doesn't exist. If it does, print `\"Error: Branch already exists.\"`",
+        "Add a `checkout <name>` command: sets `current_branch` to `<name>`. If the branch doesn't exist, print `\"Error: Branch not found.\"`",
+        "Modify the `commit` command to append the commit message string to `repo.branches[repo.current_branch]` instead of just echoing.",
+        "Add a `log` command that iterates over `repo.branches[repo.current_branch]` and prints each commit message using `click.echo`."
+      ],
+      "target_files": [
+        "examples/repo/repo.py"
+      ],
+      "remove_from_repo": [],
+      "rationale": "The repo example simulates a VCS. Adding branching introduces a state machine where commands depend on and mutate the current state (the active branch)."
+    }
+  ]
+}

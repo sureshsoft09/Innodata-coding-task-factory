@@ -1,0 +1,12 @@
+{
+  "task": "enforce-a-maximum-limit--c2-0007",
+  "agent": "oracle",
+  "model": null,
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "duration_s": 34.29,
+  "job_dir": "/home/tf/task-factory/output/pallets_click/harbor_checks/enforce-a-maximum-limit--c2-0007__oracle",
+  "stdout_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:26 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 26s\nResults written to \n/home/tf/task-factory/output/pallets_click/harbor_checks/enforce-a-maximum-limit\n--c2-0007__oracle/2026-12-03__11-28-48/result.json\nInspect results by running `harbor view \n/home/tf/task-factory/output/pallets_click/harbor_checks/enforce-a-maximum-limit\n--c2-0007__oracle`\nShare results by running `harbor upload \n/home/tf/task-factory/output/pallets_click/harbor_checks/enforce-a-maximum-limit\n--c2-0007__oracle/2026-12-03__11-28-48`\n\n",
+  "stderr_tail": ""
+}

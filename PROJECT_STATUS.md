@@ -1,8 +1,8 @@
 # Project status: Task Factory (Innodata AI Hackathon, Track 1)
 
-**Last updated:** 2026-11-30 | **Submission deadline:** 6 Dec 2026 (6 days left) | Finalists 7-14 Dec | Demo day 20 Dec
+**Last updated:** 2026-12-03 | **Submission deadline:** 6 Dec 2026 (morning) | Finalists 7-14 Dec | Demo day 20 Dec
 
-Design reference: `docs/Track1_Coding_Task_Factory_Implementation_Plan.docx` (v1.1).
+Design reference: `docs/Track1_Coding_Task_Factory_Implementation_Plan.docx` (v1.1) and `ARCHITECTURE.md`.
 This file is the single place to see what is done and what is left. Update it at the end of every work session.
 
 ---
@@ -22,130 +22,80 @@ This file is the single place to see what is done and what is left. Update it at
 | 9 | 20 Nov | Submission docs: README, ARCHITECTURE, LIMITATIONS, MANUAL_INTERVENTIONS, REUSED_COMPONENTS | repo root |
 | 10 | 20 Nov | AI generation: Vertex/LiteLLM/Fake clients, planner S2/S3, spec/solution/test/partial writers, repair loop, G5 reviewer, budget stop | `pipeline/llm/`, `pipeline/generation/` |
 | 11 | 20 Nov | Security fix: model-returned file paths like `../x.py` are rejected | `generation/llm_generator.py::_clean_files` |
-| 12 | 20 Nov | `git init -b main` (**nothing committed yet**) | `.git/` |
+| 12 | 20 Nov | `git init -b main` | `.git/` |
 | 13 | 30 Nov | GCP trial project `taskfactory-innodatahack`: billing linked, Vertex AI API enabled | Cloud Console |
 | 14 | 30 Nov | Vertex AI live: `llm-check` OK for `gemini-3.8-flash` and `gemini-3.1-pro-preview` (location `global`) | `configs/models.yaml` |
-| 15 | 30 Nov | Fix: pipeline uses `TASKFACTORY_GCP_*` vars (this laptop's `GOOGLE_CLOUD_PROJECT` points to a Cognizant project) | `.env`, `pipeline/cli.py` |
+| 15 | 30 Nov | Fix: pipeline uses `TASKFACTORY_GCP_*` vars (isolated from corporate `GOOGLE_CLOUD_PROJECT`) | `.env`, `pipeline/cli.py` |
 | 16 | 30 Nov | Live AI run 1 + manual review; fixes: 429 retry, G1 guard tests, stricter realism review, token cap | `output/sample_repo_live1/` |
 | 17 | 30 Nov | Live AI run 2 confirmed the fixes (fewer tokens, fewer repairs, realistic tasks) | `output/sample_repo_live2/` |
 | 18 | 30 Nov | Better failure records (real strategy/category, finish_reason in errors) | `pipeline/run.py`, `llm/client.py` |
-| 19 | 30 Nov | **GCP VM `taskfactory-vm` created; Docker 29.1.3 verified** | `scripts/gcp/create_vm.sh` |
+| 19 | 30 Nov | GCP VM `taskfactory-vm` created; Docker 29.1.3 + `docker-compose-v2` + Harbor `0.25.0` verified | `scripts/gcp/` |
+| 20 | 03 Dec | **Full Harbor `0.25.0` compliance:** `schema_version = "1.4"`, 40-char `base_commit`, license, `Dockerfile` cloning `base_commit`, git-applyable `solution/patch.diff`, SWE-bench `fail_to_pass.json` & `pass_to_pass.json`, fractional reward `verify.py`, `G5b_harbor` gate (`harbor lint`, `nop=0.0`, `oracle=1.0`) | `pipeline/packaging/`, `pipeline/evaluation/agent_runner.py` |
+| 21 | 03 Dec | **Large-repo scale & safety upgrades:** AST outline (`180k` budget), search-and-replace `edits` + mismatch retry, `parse_json()` embedded-fence bugfix, `TEST_ONLY_PATTERNS` network/credential safety checks, non-root Docker execution (`-u uid:gid`), bounded parallel execution (`max_parallel: 2`), Gemini 3.x pricing in `configs/pricing.yaml` | `pipeline/generation/`, `pipeline/validation/`, `pipeline/utils/executor.py` |
+| 22 | 03 Dec | **`pallets/click` tag `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) Docker baseline verified:** `2,434 passing, 0 failing, 0 flaky` (added `less`, skip/xfail handling, spaced parametrized pytest node IDs) | `configs/repos/pallets_click.yaml`, `output/pallets_click/baseline.json` |
+| 23 | 03 Dec | **Live Production Run on `pallets/click` completed:** **8 / 10 shipped (`80%` yield), 8 / 8 Harbor `0.25.0` verified (`nop=0.0`, `oracle=1.0`)**, 7 categories, 3 difficulties, `97.2%` mean mutation kill rate, `0.815` diversity distance, `$0.92` / shipped task | `output/pallets_click/` |
+| 24 | 03 Dec | **Manual spot-check of all 8 shipped `pallets/click` tasks:** verified instructions, diffs, manifests, and Harbor logs clean (zero manual edits required) | `MANUAL_INTERVENTIONS.md` |
+| 25 | 03 Dec | **Root `Dockerfile` verified** (`docker build` + `docker run --rm task-factory smoke` → `SMOKE OK` in 19 s); **React dashboard built cleanly** (`tsc -b && vite build`) + FastAPI verified against `output/pallets_click/` | `Dockerfile`, `frontend/`, `backend/` |
+| 26 | 03 Dec | **All submission docs updated** (`README.md`, `ARCHITECTURE.md`, `LIMITATIONS.md`, `REUSED_COMPONENTS.md`, `MANUAL_INTERVENTIONS.md`, `docs/PORTAL_SUBMISSION_BRIEF.md`, `docs/DEMO_SCRIPT.md`) and `taskfactory-vm` stopped to prevent idle billing | repo root & `docs/` |
 
 ## 2. Test results (latest)
 
 | Test | What it proves | Result | Date |
 |---|---|---|---|
-| Unit tests (`tests/unit`, 23) | mutation engine, JUnit parsing, leaks, dedup, safety screen, client JSON/retry/budget, path cleaning, reviewer gate | **23 passed** | 30 Nov |
-| `test_smoke_pipeline.py` | prepared drafts -> gates -> Harbor packages; weak tests rejected at G3 | **passed** (about 3 min) | 30 Nov |
-| `test_ai_pipeline_fake.py` | AI mode with scripted model: planner, safety block, generation, repair, re-validate, G5 | **passed** (about 3 min) | 30 Nov |
-| `ruff check .` | lint | **clean** | 30 Nov |
-| `pipeline.cli smoke` | deterministic end-to-end run | **SMOKE OK** (2 shipped / 1 rejected) | 20 Nov |
-| `pipeline.cli llm-check` | real Vertex AI access | **OK** (flash + pro) | 30 Nov |
-| VM boot log | Docker installed and `hello-world` ran | **OK** | 30 Nov |
+| Full pytest suite on Linux VM (`pytest -q`) | 28 unit tests (incl. packager/fractional verifier & `parse_json` embedded fences) + 2 end-to-end pipeline tests | **30 passed** (31.3 s) | 03 Dec |
+| `ruff check .` | lint | **clean** | 03 Dec |
+| Root `Dockerfile` smoke (`docker run --rm task-factory smoke`) | standardized judge Docker execution | **SMOKE OK** (19 s) | 03 Dec |
+| React dashboard (`cd frontend && npm run build`) | TypeScript + Vite production bundle | **passed** (2.13 s) | 03 Dec |
+| FastAPI backend (`backend/api/main.py`) | serves `output/pallets_click/` metrics, tasks, SWE-bench splits, patches | **verified** | 03 Dec |
+| **Live Production Run (`pallets/click` @ `8.5.1`)** | End-to-end Docker + Vertex AI + Harbor `0.25.0` (`nop=0.0`, `oracle=1.0`) | **8 / 10 shipped, 8 / 8 Harbor verified** | 03 Dec |
 
-Not yet tested: anything inside Docker (`executor: docker`), Harbor CLI, the React dashboard, real target repos.
+## 3. Live AI runs (`pallets/click` production + fixture runs)
 
-## 3. Live AI runs (sample repo, real Gemini)
-
-| Run | Strategies | Shipped | Tokens | Repairs | Mean kill rate | Notes |
-|---|---|---|---|---|---|---|
-| 1 | S2, S3 | 3 of 4 | 170k | 3 | 96.7% | 1 lost to a 429 rate limit; 1 unrealistic task found by manual review |
-| 2 | S1, S2, S3 | 3 of 4 | 117k | 1 | 96.7% | All reviewed tasks realistic; 1 S1 spec_writer returned no JSON |
-
-USD cost is not computed yet (no Gemini 3.x prices in `configs/pricing.yaml`). Check Billing > Reports.
+| Run | Repo | Strategies | Shipped | Harbor `0.25.0` | Tokens | Mean kill rate | Cost | Notes |
+|---|---|---|---|---|---|---|---|---|
+| **Prod** | **`pallets/click` (`8.5.1`)** | **S2, S3** | **8 of 10 (80%)** | **8 / 8 (`nop=0.0`, `oracle=1.0`)** | **2.18M** | **97.2%** | **$7.76 ($0.92/task)** | 7 categories, 3 difficulties, 0.815 diversity; 2 rejected (`G4_partial`, `G0_structure`) |
+| Dry run 1 | `pallets/click` (`8.5.1`) | S2, S3 | 3 of 3 (100%) | 3 / 3 | 619k | 97.0% | $2.10 | Preserved on VM (`output/pallets_click_run1`) |
+| Fixture 1 | `sample_repo` | S2, S3 | 3 of 4 | n/a | 170k | 96.7% | — | Caught unrealistic task via manual review -> hardened G5 |
+| Fixture 2 | `sample_repo` | S1, S2, S3 | 3 of 4 | n/a | 117k | 96.7% | — | Confirmed stricter G5 realism review |
 
 ## 4. Cloud resources (project `taskfactory-innodatahack`)
 
 | Resource | Details | Cost | Status |
 |---|---|---|---|
-| Vertex AI API | Gemini 3.x via location `global` | per token | enabled |
-| Compute Engine VM `taskfactory-vm` | e2-standard-4, us-central1-a, Ubuntu 24.04, 50 GB, Docker | about $0.13/h running + about $5/mo disk | **running** |
+| Vertex AI API | Gemini 3.x via location `global` | per token (`$7.76` prod run) | enabled |
+| Compute Engine VM `taskfactory-vm` | e2-standard-4, us-central1-a, Ubuntu 24.04, 50 GB, Docker + Harbor `0.25.0` | ~$0.13/h running + ~$5/mo disk | **TERMINATED (stopped)** |
 
-Stop when idle: `gcloud compute instances stop taskfactory-vm --zone us-central1-a --project taskfactory-innodatahack`
+Restart only if needed (e.g., for optional G6 agent eval or live demo recording):
+`gcloud compute instances start taskfactory-vm --zone us-central1-a --project taskfactory-innodatahack`
 
-## 5. Official guidelines (received 30 Nov): gap analysis
+## 5. Official guidelines compliance checklist
 
 Source: `../Innodata AI Hackathon - Participant Submission Process and Guidelines.pdf`.
-Repos (choose ONE): **pallets/click** (Python, pytest), colinhacks/zod (TS, vitest), open-source-parsers/jsoncpp (C++, ctest).
-**Chosen: pallets/click**, because our pipeline is Python/pytest-native. Candidate base commit: tag `8.5.1` =
-`57292a92a56908efe3fd1e5bfaaea4a658181aa8` (still to confirm it builds and all tests pass).
+Chosen compulsory repo: **`pallets/click`** (Python / `pytest` / `BSD-3-Clause`) pinned at verified tag **`8.5.1`** = **`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`**.
 
-| Requirement | Our status | Change needed |
+| Requirement | Status | Evidence |
 |---|---|---|
-| Harbor **0.25.x** (`pip install "harbor==0.25.*"`), Docker, Harbor CLI on PATH | not installed | install on the VM; validate every task with Harbor |
-| Validation: `harbor run -p <task> -a nop -k 1 -o <out> --no-delete -y` -> reward **0.0** | no Harbor gate | add a Harbor nop gate |
-| Validation: `harbor run ... -a oracle ...` -> reward **1.0** | no Harbor gate | add a Harbor oracle gate |
-| Reward: any regression fails -> 0.0; else share of passing feature tests | `test.sh` writes 1/0 | compute the fractional reward |
-| `tests/fail_to_pass.json` and `tests/pass_to_pass.json` (SWE-bench style) | missing | write both lists |
-| nop reward must be exactly 0.0 | guard tests would give > 0 | move guard tests into `pass_to_pass`; every `fail_to_pass` test must fail on nop |
-| `task.toml`: full 40-char `base_commit`, repository details, **licensing** | partial (commit n/a, no license) | add repo URL, commit, license (click: BSD-3-Clause) |
-| `environment/` Dockerfile builds the repo **at the recorded commit** | copies a snapshot | clone and check out `base_commit` in the Dockerfile |
-| Tasks start from a **real, unmodified commit**; features **must not exist upstream**; bug fixes out of scope | S1 (feature removal) and S4 (git history) break this | **disable S1 and S4**; use S2 + S3 only |
-| **5 distinct tasks** from one repo (behaviour/rules/interactions) | 3 per run on the fixture | target at least 5 shipped, across diverse categories |
-| `instruction.md` is the only file visible to the agent | yes | - |
-| Tasks run with the repo's own language/test runner | yes (pytest) | - |
-| Security tasks only as standard features; no tests needing network or real credentials | safety screen exists | add a network/credentials check on tests |
-| Judges run submissions in a **standardised Docker environment** | pipeline runs on the host | add a Dockerfile for the pipeline itself |
-| Deliverables: code, sample outputs tagged to the commit, validation evidence (mutation testing recommended), technical explanation (incl. **model choices**, variation strategy), demo video | mostly in place | declare models/tools; sample outputs for click |
+| Harbor `0.25.x` (`harbor==0.25.*`), Docker, Harbor CLI on PATH | **DONE** | Harbor `0.25.0` verified on VM & in root `Dockerfile` |
+| `harbor run -p <task> -a nop -k 1 ...` → reward **0.0** | **DONE** | 8/8 shipped tasks verified (`output/pallets_click/harbor_checks/*__nop.json`) |
+| `harbor run -p <task> -a oracle -k 1 ...` → reward **1.0** | **DONE** | 8/8 shipped tasks verified (`output/pallets_click/harbor_checks/*__oracle.json`) |
+| Fractional reward (any regression fail → `0.0`; else share of feature tests) | **DONE** | `tests/verify.py` + unit-tested (`0.0 / 0.5 / 1.0 / regression-fail=0.0`) |
+| SWE-bench `tests/fail_to_pass.json` & `tests/pass_to_pass.json` | **DONE** | Included in all 8 task packages (guard tests partitioned into `pass_to_pass`) |
+| `task.toml` (`schema_version = "1.4"`, 40-char `base_commit`, repo, license) | **DONE** | Verified across all 8 tasks; `harbor lint` 0 errors |
+| `environment/Dockerfile` clones & checks out `base_commit` | **DONE** | Verified via Harbor container builds |
+| Real unmodified commit; new features only (no upstream features/bug fixes) | **DONE** | `S1` & `S4` disabled; `S2` + `S3` only on `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |
+| At least **5 distinct tasks** from one repo | **DONE** | **8 shipped tasks** across **7 categories**, 3 difficulties, 0.815 diversity |
+| Mutation testing (strongly recommended) | **DONE** | Gate `G3` AST mutation testing: **97.2% mean kill rate** |
+| Safety guardrails (no exploits, no external network/credentials in tests) | **DONE** | Planner + `G0` 2-layer safety + test-safety screen |
+| Standardized Docker environment for judges | **DONE** | Root `Dockerfile` tested (`SMOKE OK`) |
+| Full technical docs (model/tool declarations, limitations, manual log) | **DONE** | `README.md`, `ARCHITECTURE.md`, `LIMITATIONS.md`, `MANUAL_INTERVENTIONS.md`, `REUSED_COMPONENTS.md` |
 
-## 6. Pending activities (prioritised, updated 30 Nov after the guidelines)
+## 6. Remaining submission activities (Target: Morning of 6 Dec)
 
-Owner: **You** = needs the user (account, decision, recording); **Claude** = can be done in a session.
-
-| # | Priority | Activity | Owner | Target | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| 1 | P0 | ~~Email organisers for repos~~: repos and guidelines received | - | - | - | **done** |
-| 2 | P0 | First git commit | Claude (your OK) | 30 Nov | - | pending |
-| 3 | P0 | Create a **public** GitHub repo and push | You + Claude | 1 Dec | 2 | pending |
-| 4 | P0 | VM: copy the project, venv, `pip install "harbor==0.25.*"`, clone click, confirm the base commit builds and all tests pass | Claude | 1 Dec | 3 (or scp) | pending |
-| 5 | P0 | Learn the Harbor 0.25 task format on the VM (CLI help, example tasks); align `task.toml`, `test.sh`, reward file path | Claude | 1 Dec | 4 | pending |
-| 6 | P0 | Packager changes: Dockerfile clones at `base_commit`; `fail_to_pass.json` / `pass_to_pass.json`; fractional reward; license + repo in `task.toml` | Claude | 1 Dec | 5 | pending |
-| 7 | P0 | Pipeline changes: disable S1/S4; guard tests -> `pass_to_pass`; G1 requires all `fail_to_pass` to fail; full 40-char commit | Claude | 1 Dec | - | pending |
-| 8 | P0 | New gates: **Harbor nop = 0.0** and **Harbor oracle = 1.0** on every shipped task | Claude | 2 Dec | 5, 6 | pending |
-| 9 | P0 | `configs/repos/click.yaml`; live AI run on click -> **at least 5 shipped, diverse** tasks | Claude | 2 Dec | 4-8 | pending |
-| 10 | P0 | Dockerfile for the pipeline itself (judges run it in Docker) + README "run with Docker" | Claude | 3 Dec | 4 | pending |
-| 11 | P1 | Declare models/tools in ARCHITECTURE.md (Gemini 3.x on Vertex; coding assistant used to build) | Claude | 3 Dec | - | pending |
-| 12 | P1 | Test-safety check: reject tests that need network or real credentials | Claude | 2 Dec | - | pending |
-| 13 | P1 | Investigate the "no JSON" spec_writer failure (finish_reason now logged) | Claude | 2 Dec | 9 | pending |
-| 14 | P1 | Gemini 3.x prices in `configs/pricing.yaml` | You (prices) / Claude | 2 Dec | - | pending |
-| 15 | P1 | G6: run one real coding agent via Harbor on the click tasks (difficulty evidence) | Claude | 3 Dec | 9 | pending |
-| 16 | P2 | Optional generalisation: dry run on zod or jsoncpp (needs a vitest/ctest adapter) | Claude | 4 Dec | 9 | optional |
-| 17 | P1 | Dashboard: `npm install`, run against `output/`, fix issues | Claude | 4 Dec | 9 | pending |
-| 18 | P2 | HTML report with charts | Claude | 4 Dec | 9 | optional |
-| 19 | P2 | Agentic ADK solution builder (MCP sandbox) | Claude | 3 Dec | 4 | optional |
-| 20 | P1 | Design doc v1.2 with the guidelines and actual results | Claude | 4 Dec | 9 | pending |
-| 21 | P0 | Demo video: script (Claude), recording (You) | You + Claude | 5 Dec | 9 | pending |
-| 22 | P0 | PPT on the **official template**: download (You), content (Claude) | You + Claude | 5 Dec | template | pending |
-| 23 | P0 | Portal: prototype brief + tech stack | You (Claude drafts) | 5 Dec | - | pending |
-| 24 | P0 | Final checks: secret scan, clean repo, sample click tasks committed, README run-through in Docker | Claude | 5 Dec | 9 | pending |
-| 25 | P0 | **Submit on the portal** (morning of 6 Dec) | You | 6 Dec | all P0 | pending |
-| - | ongoing | Stop the VM when not in use | You | daily | - | ongoing |
-
-## 6b. Known gaps and risks
-
-- The Harbor 0.25 format details are not verified yet (no Harbor run so far). This is the highest technical risk, so tackle it first.
-- click's own test suite must pass in our Docker image at the chosen tag.
-- `gemini-3.1-pro-preview` is a preview model and may have lower rate limits. Switch to a stable model if 429s persist.
-- The G5 realism review is model-based. Keep spot-checking shipped tasks by hand and log findings in `MANUAL_INTERVENTIONS.md`.
-- This laptop: about 6 s per Python process start (endpoint scanning). Use the VM for long runs.
-
-## 7. Key decisions
-
-| Date | Decision | Why |
-|---|---|---|
-| 18 Nov | Track 1 | Better fit for software-engineering skills; validity can be proven objectively |
-| 18 Nov | Gates + mutation testing as the core differentiator | Validity (25%) and "tests AI can't shortcut" |
-| 20 Nov | Build on 1 official repo, run on all 3 (revised 30 Nov: one repo is compulsory; others optional) | Generalisation proof for the Implementation score |
-| 30 Nov | Vertex AI (Gemini) on a personal GCP trial project, not the company account | Clean separation from corporate resources |
-| 30 Nov | G1 guard tests allowed (>= 50% of feature tests must fail before the change) | Rule-mutation tasks naturally include unchanged-behaviour tests |
-| 30 Nov | GCP VM for Docker instead of Docker Desktop on the laptop | Corporate laptop has no Docker; Linux avoids the process-start slowdown |
-| 30 Nov | Repo: **pallets/click** (Python/pytest), candidate tag 8.5.1 | Pipeline is Python/pytest-native; least adaptation risk |
-| 30 Nov | Drop S1 feature removal and S4 git history | Guidelines: tasks start from an unmodified real commit and features must not exist upstream |
-
-## 8. Organisers' information (from the explainer session)
-- 3 repositories (pick 1) + validation template: **received 30 Nov** (see section 5).
-- Package = metadata (TOML/JSON) + `instruction.md` + `solution/` with a `.diff` + `tests/`.
-- Judges' 3-step check: original + existing tests PASS; original + solution + all tests PASS; original + feature tests FAIL.
-- AI-generated solutions allowed; automated verification encouraged; safety guardrails earn bonus credit.
-- Submission: portal brief + tech stack, **public GitHub repo**, demo video, **official PPT template**.
-- Study: SWE-bench, SWE-bench Verified, LiveCodeBench.
+| # | Priority | Activity | Owner | Target | Status |
+|---|---|---|---|---|---|
+| 1 | P0 | Push `main` (including curated `output/pallets_click/`) to public GitHub repo `https://github.com/sureshsoft09/Innodata-coding-task-factory` | User (auth) | 3–4 Dec | ready to push |
+| 2 | P1 | Optional `G6`: run a real coding agent via Harbor on 3–5 `pallets/click` tasks for difficulty calibration curve | User decision | 4 Dec | optional |
+| 3 | P0 | Download **official Hack2skill PPT template** into `docs/` and populate slides with verified results | User + Antigravity | 4–5 Dec | awaiting template |
+| 4 | P0 | Record 5–6 min walkthrough demo video following `docs/DEMO_SCRIPT.md` | User | 5 Dec | script ready |
+| 5 | P0 | Submit all 4 deliverables on Hack2skill portal (brief from `docs/PORTAL_SUBMISSION_BRIEF.md`, public GitHub URL, demo video link, official PPT) | User | 6 Dec morning | pending |
+| 6 | Ops | Delete/confirm stopped `taskfactory-vm` after submission to avoid GCP charges | User | Post-submit | VM currently stopped |

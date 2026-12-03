@@ -1,0 +1,11 @@
+[
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_correct_first_try",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_custom_prompt",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_exhausted",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_negative",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_no_confirmation",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_none",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_success",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_confirmation_retries_zero",
+  "tests/test_tf_prompt_confirmation_retries.py::test_prompt_overloads_have_confirmation_retries"
+]

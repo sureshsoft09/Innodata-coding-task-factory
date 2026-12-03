@@ -1,0 +1,92 @@
+{
+  "task_id": "add-ema-smoothing-to-pro-c1-0003",
+  "repo": "pallets_click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "Add EMA smoothing to ProgressBar ETA calculation",
+  "strategy": "S2_rule_mutation",
+  "category": "C1_business_rule",
+  "difficulty": "medium",
+  "rules": 5,
+  "gates": [
+    {
+      "gate": "G0_structure",
+      "status": "fail",
+      "summary": "unsafe code in src/click/_termui_impl.py: reads secrets/env dumps",
+      "details": {
+        "problems": [],
+        "leaks": [],
+        "safety": [
+          "unsafe code in src/click/_termui_impl.py: reads secrets/env dumps"
+        ]
+      },
+      "duration_s": 0.91
+    },
+    {
+      "gate": "G1_starting_state",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G2_reference",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G3_mutation",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G4_partial",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G5_clarity",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G5b_harbor",
+      "status": "skipped",
+      "summary": "not run: an earlier gate failed",
+      "details": {},
+      "duration_s": 0.0
+    },
+    {
+      "gate": "G6_agents",
+      "status": "skipped",
+      "summary": "run separately with `taskfactory evaluate` (Harbor + agents)",
+      "details": {},
+      "duration_s": 0.0
+    }
+  ],
+  "shipped": false,
+  "reasons": [
+    "G0_structure: unsafe code in src/click/_termui_impl.py: reads secrets/env dumps",
+    "G1_starting_state: not run: an earlier gate failed",
+    "G2_reference: not run: an earlier gate failed",
+    "G3_mutation: not run: an earlier gate failed",
+    "G4_partial: required but skipped",
+    "G5_clarity: required but skipped"
+  ],
+  "diff_stats": {
+    "files_changed": 2,
+    "lines_added": 19,
+    "lines_removed": 0
+  },
+  "repair_iterations": 1,
+  "cost_usd": 1.47873,
+  "tokens": 280816,
+  "duration_s": 506.44
+}

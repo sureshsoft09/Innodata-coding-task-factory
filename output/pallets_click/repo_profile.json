@@ -1,0 +1,3455 @@
+{
+  "root": "/home/tf/task-factory/work/pallets_click/repo",
+  "modules": {
+    "docs/conf.py": {
+      "lines": 59,
+      "symbols": []
+    },
+    "examples/aliases/aliases.py": {
+      "lines": 143,
+      "symbols": [
+        {
+          "name": "Config",
+          "kind": "class",
+          "lines": 25,
+          "public": true,
+          "tested_by": [
+            "tests/test_options.py"
+          ]
+        },
+        {
+          "name": "AliasedGroup",
+          "kind": "class",
+          "lines": 37,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "read_config",
+          "kind": "function",
+          "lines": 11,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "push",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py",
+            "tests/test_formatting.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "pull",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "clone",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "commit",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "status",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py"
+          ]
+        },
+        {
+          "name": "alias",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "examples/colors/colors.py": {
+      "lines": 39,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 15,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "examples/completion/completion.py": {
+      "lines": 56,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "ls",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py"
+          ]
+        },
+        {
+          "name": "get_env_vars",
+          "kind": "function",
+          "lines": 4,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "show_env",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "list_users",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "select_user",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "examples/complex/complex/__init__.py": {
+      "lines": 0,
+      "symbols": []
+    },
+    "examples/complex/complex/cli.py": {
+      "lines": 60,
+      "symbols": [
+        {
+          "name": "Environment",
+          "kind": "class",
+          "lines": 15,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "ComplexCLI",
+          "kind": "class",
+          "lines": 15,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "examples/complex/complex/commands/__init__.py": {
+      "lines": 0,
+      "symbols": []
+    },
+    "examples/complex/complex/commands/cmd_init.py": {
+      "lines": 13,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "examples/complex/complex/commands/cmd_status.py": {
+      "lines": 11,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 4,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "examples/imagepipe/imagepipe.py": {
+      "lines": 288,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 10,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "process_commands",
+          "kind": "function",
+          "lines": 16,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "processor",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_chain.py"
+          ]
+        },
+        {
+          "name": "generator",
+          "kind": "function",
+          "lines": 11,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "copy_filename",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "open_cmd",
+          "kind": "function",
+          "lines": 15,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "save_cmd",
+          "kind": "function",
+          "lines": 9,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "display_cmd",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "resize_cmd",
+          "kind": "function",
+          "lines": 9,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "crop_cmd",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "convert_rotation",
+          "kind": "function",
+          "lines": 11,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "convert_flip",
+          "kind": "function",
+          "lines": 9,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "transpose_cmd",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "blur_cmd",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "smoothen_cmd",
+          "kind": "function",
+          "lines": 10,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "emboss_cmd",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "sharpen_cmd",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "paste_cmd",
+          "kind": "function",
+          "lines": 22,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "examples/inout/inout.py": {
+      "lines": 30,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 24,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "examples/naval/naval.py": {
+      "lines": 72,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 7,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "ship",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "ship_new",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "ship_move",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "ship_shoot",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "mine",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "mine_set",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "mine_remove",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "examples/repo/repo.py": {
+      "lines": 166,
+      "symbols": [
+        {
+          "name": "Repo",
+          "kind": "class",
+          "lines": 13,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 14,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "clone",
+          "kind": "function",
+          "lines": 14,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "delete",
+          "kind": "function",
+          "lines": 7,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "setuser",
+          "kind": "function",
+          "lines": 9,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "commit",
+          "kind": "function",
+          "lines": 26,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "copy",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_utils/test_sentinel.py"
+          ]
+        }
+      ]
+    },
+    "examples/termui/termui.py": {
+      "lines": 169,
+      "symbols": [
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        },
+        {
+          "name": "colordemo",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "pager",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_termui.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "progress",
+          "kind": "function",
+          "lines": 63,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "open",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_exceptions/test_FileError.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test_KeepOpenFile.py",
+            "tests/test_utils/test_LazyFile.py",
+            "tests/test_utils/test_echo_via_pager.py",
+            "tests/test_utils/test_open_file.py"
+          ]
+        },
+        {
+          "name": "locate",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_edit.py"
+          ]
+        },
+        {
+          "name": "clear",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_shell_completion.py",
+            "tests/test_testing.py"
+          ]
+        },
+        {
+          "name": "pause",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo.py"
+          ]
+        },
+        {
+          "name": "menu",
+          "kind": "function",
+          "lines": 25,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "examples/validation/validation.py": {
+      "lines": 48,
+      "symbols": [
+        {
+          "name": "validate_count",
+          "kind": "function",
+          "lines": 4,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "URL",
+          "kind": "class",
+          "lines": 13,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "cli",
+          "kind": "function",
+          "lines": 15,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_aliased_group.py"
+          ]
+        }
+      ]
+    },
+    "src/click/__init__.py": {
+      "lines": 144,
+      "symbols": [
+        {
+          "name": "__getattr__",
+          "kind": "function",
+          "lines": 69,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/_compat.py": {
+      "lines": 590,
+      "symbols": [
+        {
+          "name": "_make_text_stream",
+          "kind": "function",
+          "lines": 19,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "is_ascii_encoding",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_best_encoding",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_NonClosingTextIOWrapper",
+          "kind": "class",
+          "lines": 24,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_FixupStream",
+          "kind": "class",
+          "lines": 67,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_binary_reader",
+          "kind": "function",
+          "lines": 5,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_binary_writer",
+          "kind": "function",
+          "lines": 11,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_find_binary_reader",
+          "kind": "function",
+          "lines": 16,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_find_binary_writer",
+          "kind": "function",
+          "lines": 16,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_stream_is_misconfigured",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_compat_stream_attr",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_compatible_text_stream",
+          "kind": "function",
+          "lines": 9,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_force_correct_text_stream",
+          "kind": "function",
+          "lines": 44,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_force_correct_text_reader",
+          "kind": "function",
+          "lines": 14,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_force_correct_text_writer",
+          "kind": "function",
+          "lines": 14,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "get_binary_stdin",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_binary_stdout",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_binary_stderr",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_text_stdin",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_text_stdout",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_text_stderr",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_wrap_io_open",
+          "kind": "function",
+          "lines": 11,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "open_stream",
+          "kind": "function",
+          "lines": 79,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_AtomicFile",
+          "kind": "class",
+          "lines": 34,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "strip_ansi",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_formatting.py"
+          ]
+        },
+        {
+          "name": "_is_jupyter_kernel_output",
+          "kind": "function",
+          "lines": 5,
+          "public": false,
+          "tested_by": [
+            "tests/test_compat.py"
+          ]
+        },
+        {
+          "name": "should_strip_ansi",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py"
+          ]
+        },
+        {
+          "name": "term_len",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_formatting.py"
+          ]
+        },
+        {
+          "name": "isatty",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_compat.py",
+            "tests/test_termui.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "_make_cached_stream_func",
+          "kind": "function",
+          "lines": 26,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/_termui_impl.py": {
+      "lines": 970,
+      "symbols": [
+        {
+          "name": "ProgressBar",
+          "kind": "class",
+          "lines": 338,
+          "public": true,
+          "tested_by": [
+            "tests/typing/typing_progressbar.py"
+          ]
+        },
+        {
+          "name": "_PagerWriter",
+          "kind": "class",
+          "lines": 38,
+          "public": false,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "_resolve_pager_command",
+          "kind": "function",
+          "lines": 24,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_pager_contextmanager",
+          "kind": "function",
+          "lines": 43,
+          "public": false,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "function",
+          "lines": 21,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "_less_uses_raw_mode",
+          "kind": "function",
+          "lines": 26,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_pipepager",
+          "kind": "function",
+          "lines": 84,
+          "public": false,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "_tempfilepager",
+          "kind": "function",
+          "lines": 32,
+          "public": false,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "_nullpager",
+          "kind": "function",
+          "lines": 10,
+          "public": false,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "Editor",
+          "kind": "class",
+          "lines": 114,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "open_url",
+          "kind": "function",
+          "lines": 68,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_translate_ch_to_exc",
+          "kind": "function",
+          "lines": 9,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/_textwrap.py": {
+      "lines": 188,
+      "symbols": [
+        {
+          "name": "_truncate_visible",
+          "kind": "function",
+          "lines": 25,
+          "public": false,
+          "tested_by": [
+            "tests/test_compat.py"
+          ]
+        },
+        {
+          "name": "TextWrapper",
+          "kind": "class",
+          "lines": 151,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/_utils.py": {
+      "lines": 45,
+      "symbols": [
+        {
+          "name": "Sentinel",
+          "kind": "class",
+          "lines": 22,
+          "public": true,
+          "tested_by": [
+            "tests/test_context.py",
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_utils/test_sentinel.py"
+          ]
+        }
+      ]
+    },
+    "src/click/_winconsole.py": {
+      "lines": 292,
+      "symbols": [
+        {
+          "name": "_WindowsConsoleRawIOBase",
+          "kind": "class",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_WindowsConsoleReader",
+          "kind": "class",
+          "lines": 33,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_WindowsConsoleWriter",
+          "kind": "class",
+          "lines": 30,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "ConsoleStream",
+          "kind": "class",
+          "lines": 30,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_get_text_stdin",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_get_text_stdout",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_get_text_stderr",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_console",
+          "kind": "function",
+          "lines": 11,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_get_windows_console_stream",
+          "kind": "function",
+          "lines": 21,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/core.py": {
+      "lines": 3825,
+      "symbols": [
+        {
+          "name": "_complete_visible_commands",
+          "kind": "function",
+          "lines": 17,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_check_nested_chain",
+          "kind": "function",
+          "lines": 18,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_echo_aborted",
+          "kind": "function",
+          "lines": 3,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_format_deprecated_label",
+          "kind": "function",
+          "lines": 6,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_format_deprecated_suffix",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "batch",
+          "kind": "function",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "augment_usage_errors",
+          "kind": "function",
+          "lines": 16,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "iter_params_for_processing",
+          "kind": "function",
+          "lines": 25,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py"
+          ]
+        },
+        {
+          "name": "ParameterSource",
+          "kind": "class",
+          "lines": 37,
+          "public": true,
+          "tested_by": [
+            "tests/test_context.py",
+            "tests/test_defaults.py"
+          ]
+        },
+        {
+          "name": "Context",
+          "kind": "class",
+          "lines": 745,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_types/test_Path.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_prompt.py"
+          ]
+        },
+        {
+          "name": "Command",
+          "kind": "class",
+          "lines": 694,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "_FakeSubclassCheck",
+          "kind": "class",
+          "lines": 6,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_BaseCommand",
+          "kind": "class",
+          "lines": 5,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "Group",
+          "kind": "class",
+          "lines": 461,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_info_dict.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "_MultiCommand",
+          "kind": "class",
+          "lines": 5,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "CommandCollection",
+          "kind": "class",
+          "lines": 56,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_check_iter",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "Parameter",
+          "kind": "class",
+          "lines": 680,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_utils/test_sentinel.py",
+            "tests/typing/typing_prompt.py"
+          ]
+        },
+        {
+          "name": "Option",
+          "kind": "class",
+          "lines": 805,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_deprecations.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_parser.py",
+            "tests/test_shell_completion.py",
+            "tests/test_termui.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_sentinel.py"
+          ]
+        },
+        {
+          "name": "Argument",
+          "kind": "class",
+          "lines": 104,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_command_decorators.py",
+            "tests/test_deprecations.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_types/test_Path.py"
+          ]
+        },
+        {
+          "name": "__getattr__",
+          "kind": "function",
+          "lines": 22,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/decorators.py": {
+      "lines": 625,
+      "symbols": [
+        {
+          "name": "pass_context",
+          "kind": "function",
+          "lines": 9,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_testing.py"
+          ]
+        },
+        {
+          "name": "pass_obj",
+          "kind": "function",
+          "lines": 10,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_context.py"
+          ]
+        },
+        {
+          "name": "make_pass_decorator",
+          "kind": "function",
+          "lines": 47,
+          "public": true,
+          "tested_by": [
+            "tests/test_context.py"
+          ]
+        },
+        {
+          "name": "pass_meta_key",
+          "kind": "function",
+          "lines": 31,
+          "public": true,
+          "tested_by": [
+            "tests/test_context.py"
+          ]
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "command",
+          "kind": "function",
+          "lines": 88,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 6,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "lines": 19,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/typing/typing_group_kw_options.py"
+          ]
+        },
+        {
+          "name": "_param_memo",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "argument",
+          "kind": "function",
+          "lines": 26,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_custom_classes.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo_via_pager.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_prompt.py"
+          ]
+        },
+        {
+          "name": "option",
+          "kind": "function",
+          "lines": 26,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_sentinel.py",
+            "tests/test_utils/test_style.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_simple_example.py"
+          ]
+        },
+        {
+          "name": "confirmation_option",
+          "kind": "function",
+          "lines": 22,
+          "public": true,
+          "tested_by": [
+            "tests/typing/typing_confirmation_option.py"
+          ]
+        },
+        {
+          "name": "password_option",
+          "kind": "function",
+          "lines": 15,
+          "public": true,
+          "tested_by": [
+            "tests/typing/typing_password_option.py"
+          ]
+        },
+        {
+          "name": "version_option",
+          "kind": "function",
+          "lines": 136,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "custom_version_option",
+          "kind": "function",
+          "lines": 40,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py"
+          ]
+        },
+        {
+          "name": "help_option",
+          "kind": "function",
+          "lines": 25,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/test_context.py",
+            "tests/test_formatting.py",
+            "tests/test_options.py",
+            "tests/typing/typing_help_option.py"
+          ]
+        }
+      ]
+    },
+    "src/click/exceptions.py": {
+      "lines": 378,
+      "symbols": [
+        {
+          "name": "_join_param_hints",
+          "kind": "function",
+          "lines": 5,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_format_possibilities",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "ClickException",
+          "kind": "class",
+          "lines": 31,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_style.py"
+          ]
+        },
+        {
+          "name": "UsageError",
+          "kind": "class",
+          "lines": 44,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "BadParameter",
+          "kind": "class",
+          "lines": 43,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_types/test_File.py",
+            "tests/test_types/test_FloatRange.py",
+            "tests/test_types/test_FuncParamType.py",
+            "tests/test_types/test_IntRange.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "MissingParameter",
+          "kind": "class",
+          "lines": 71,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_options.py",
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "NoSuchOption",
+          "kind": "class",
+          "lines": 34,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "NoSuchCommand",
+          "kind": "class",
+          "lines": 34,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "BadOptionUsage",
+          "kind": "class",
+          "lines": 17,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "BadArgumentUsage",
+          "kind": "class",
+          "lines": 7,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "kind": "class",
+          "lines": 8,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "FileError",
+          "kind": "class",
+          "lines": 18,
+          "public": true,
+          "tested_by": [
+            "tests/test_exceptions/test_FileError.py"
+          ]
+        },
+        {
+          "name": "Abort",
+          "kind": "class",
+          "lines": 2,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_utils/test_prompt.py"
+          ]
+        },
+        {
+          "name": "Exit",
+          "kind": "class",
+          "lines": 13,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py"
+          ]
+        }
+      ]
+    },
+    "src/click/formatting.py": {
+      "lines": 320,
+      "symbols": [
+        {
+          "name": "measure_table",
+          "kind": "function",
+          "lines": 8,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "iter_rows",
+          "kind": "function",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "wrap_text",
+          "kind": "function",
+          "lines": 77,
+          "public": true,
+          "tested_by": [
+            "tests/test_formatting.py"
+          ]
+        },
+        {
+          "name": "HelpFormatter",
+          "kind": "class",
+          "lines": 190,
+          "public": true,
+          "tested_by": [
+            "tests/test_custom_classes.py",
+            "tests/test_formatting.py"
+          ]
+        },
+        {
+          "name": "join_options",
+          "kind": "function",
+          "lines": 19,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/globals.py": {
+      "lines": 67,
+      "symbols": [
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": [
+            "tests/test_chain.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py"
+          ]
+        },
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": [
+            "tests/test_chain.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py"
+          ]
+        },
+        {
+          "name": "get_current_context",
+          "kind": "function",
+          "lines": 22,
+          "public": true,
+          "tested_by": [
+            "tests/test_chain.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py"
+          ]
+        },
+        {
+          "name": "push_context",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "pop_context",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "resolve_color_default",
+          "kind": "function",
+          "lines": 14,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/parser.py": {
+      "lines": 533,
+      "symbols": [
+        {
+          "name": "_unpack_args",
+          "kind": "function",
+          "lines": 58,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_split_opt",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_normalize_opt",
+          "kind": "function",
+          "lines": 5,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_Option",
+          "kind": "class",
+          "lines": 56,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_Argument",
+          "kind": "class",
+          "lines": 29,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_ParsingState",
+          "kind": "class",
+          "lines": 6,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_OptionParser",
+          "kind": "class",
+          "lines": 277,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_parser.py"
+          ]
+        },
+        {
+          "name": "__getattr__",
+          "kind": "function",
+          "lines": 31,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/shell_completion.py": {
+      "lines": 796,
+      "symbols": [
+        {
+          "name": "shell_complete",
+          "kind": "function",
+          "lines": 37,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "CompletionItem",
+          "kind": "class",
+          "lines": 35,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "_SourceVarsDict",
+          "kind": "class",
+          "lines": 4,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "ShellComplete",
+          "kind": "class",
+          "lines": 109,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "BashComplete",
+          "kind": "class",
+          "lines": 57,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "kind": "class",
+          "lines": 30,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "kind": "class",
+          "lines": 35,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "kind": "class",
+          "lines": 32,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "add_completion_class",
+          "kind": "function",
+          "lines": 18,
+          "public": true,
+          "tested_by": [
+            "tests/test_shell_completion.py"
+          ]
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "function",
+          "lines": 8,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "split_arg_string",
+          "kind": "function",
+          "lines": 34,
+          "public": true,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_parser.py"
+          ]
+        },
+        {
+          "name": "_is_incomplete_argument",
+          "kind": "function",
+          "lines": 21,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_start_of_option",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_is_incomplete_option",
+          "kind": "function",
+          "lines": 23,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_resolve_context",
+          "kind": "function",
+          "lines": 59,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_resolve_incomplete",
+          "kind": "function",
+          "lines": 45,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/termui.py": {
+      "lines": 1024,
+      "symbols": [
+        {
+          "name": "_mask_hidden_input",
+          "kind": "function",
+          "lines": 16,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "hidden_prompt_func",
+          "kind": "function",
+          "lines": 4,
+          "public": true,
+          "tested_by": [
+            "tests/test_utils/test_prompt.py"
+          ]
+        },
+        {
+          "name": "_readline_prompt",
+          "kind": "function",
+          "lines": 21,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_build_prompt",
+          "kind": "function",
+          "lines": 18,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_format_default",
+          "kind": "function",
+          "lines": 8,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_path.py",
+            "tests/typing/typing_prompt.py",
+            "tests/typing/typing_simple_example.py"
+          ]
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_path.py",
+            "tests/typing/typing_prompt.py",
+            "tests/typing/typing_simple_example.py"
+          ]
+        },
+        {
+          "name": "prompt",
+          "kind": "function",
+          "lines": 119,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_path.py",
+            "tests/typing/typing_prompt.py",
+            "tests/typing/typing_simple_example.py"
+          ]
+        },
+        {
+          "name": "confirm",
+          "kind": "function",
+          "lines": 57,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_prompt.py"
+          ]
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "function",
+          "lines": 17,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py"
+          ]
+        },
+        {
+          "name": "echo_via_pager",
+          "kind": "function",
+          "lines": 33,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo_via_pager.py"
+          ]
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "lines": 17,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_progressbar.py"
+          ]
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "lines": 18,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_progressbar.py"
+          ]
+        },
+        {
+          "name": "progressbar",
+          "kind": "function",
+          "lines": 157,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_progressbar.py"
+          ]
+        },
+        {
+          "name": "clear",
+          "kind": "function",
+          "lines": 12,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_shell_completion.py",
+            "tests/test_testing.py"
+          ]
+        },
+        {
+          "name": "_interpret_color",
+          "kind": "function",
+          "lines": 23,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "style",
+          "kind": "function",
+          "lines": 125,
+          "public": true,
+          "tested_by": [
+            "tests/test_compat.py",
+            "tests/test_custom_classes.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_style.py"
+          ]
+        },
+        {
+          "name": "unstyle",
+          "kind": "function",
+          "lines": 10,
+          "public": true,
+          "tested_by": [
+            "tests/test_utils/test_style.py"
+          ]
+        },
+        {
+          "name": "secho",
+          "kind": "function",
+          "lines": 32,
+          "public": true,
+          "tested_by": [
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py"
+          ]
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "lines": 7,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_edit.py"
+          ]
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "lines": 7,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_edit.py"
+          ]
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "lines": 11,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_edit.py"
+          ]
+        },
+        {
+          "name": "edit",
+          "kind": "function",
+          "lines": 73,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/typing/typing_edit.py"
+          ]
+        },
+        {
+          "name": "launch",
+          "kind": "function",
+          "lines": 27,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "getchar",
+          "kind": "function",
+          "lines": 28,
+          "public": true,
+          "tested_by": [
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo.py"
+          ]
+        },
+        {
+          "name": "raw_terminal",
+          "kind": "function",
+          "lines": 4,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "pause",
+          "kind": "function",
+          "lines": 32,
+          "public": true,
+          "tested_by": [
+            "tests/test_commands.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo.py"
+          ]
+        }
+      ]
+    },
+    "src/click/testing.py": {
+      "lines": 796,
+      "symbols": [
+        {
+          "name": "EchoingStdin",
+          "kind": "class",
+          "lines": 36,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_pause_echo",
+          "kind": "function",
+          "lines": 7,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_FDCapture",
+          "kind": "class",
+          "lines": 35,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "BytesIOCopy",
+          "kind": "class",
+          "lines": 19,
+          "public": true,
+          "tested_by": [
+            "tests/test_stream_lifecycle.py"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "kind": "class",
+          "lines": 16,
+          "public": true,
+          "tested_by": [
+            "tests/test_stream_lifecycle.py"
+          ]
+        },
+        {
+          "name": "_NamedTextIOWrapper",
+          "kind": "class",
+          "lines": 53,
+          "public": false,
+          "tested_by": [
+            "tests/test_stream_lifecycle.py"
+          ]
+        },
+        {
+          "name": "make_input_stream",
+          "kind": "function",
+          "lines": 18,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "Result",
+          "kind": "class",
+          "lines": 84,
+          "public": true,
+          "tested_by": [
+            "tests/test_options.py"
+          ]
+        },
+        {
+          "name": "CliRunner",
+          "kind": "class",
+          "lines": 480,
+          "public": true,
+          "tested_by": [
+            "tests/conftest.py",
+            "tests/test_context.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py"
+          ]
+        }
+      ]
+    },
+    "src/click/types.py": {
+      "lines": 1437,
+      "symbols": [
+        {
+          "name": "ParamTypeInfoDict",
+          "kind": "class",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "ParamType",
+          "kind": "class",
+          "lines": 175,
+          "public": true,
+          "tested_by": [
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_types/test_ParamType.py",
+            "tests/test_types/test_convert_type.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_path.py",
+            "tests/typing/typing_prompt.py"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "kind": "class",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "FuncParamType",
+          "kind": "class",
+          "lines": 26,
+          "public": true,
+          "tested_by": [
+            "tests/test_info_dict.py",
+            "tests/test_types/test_FuncParamType.py",
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "kind": "class",
+          "lines": 10,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "StringParamType",
+          "kind": "class",
+          "lines": 23,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "Choice",
+          "kind": "class",
+          "lines": 174,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_commands.py",
+            "tests/test_info_dict.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_termui.py",
+            "tests/test_types/test_Choice.py"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "kind": "class",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "DateTime",
+          "kind": "class",
+          "lines": 69,
+          "public": true,
+          "tested_by": [
+            "tests/test_basic.py",
+            "tests/test_info_dict.py"
+          ]
+        },
+        {
+          "name": "_NumberParamTypeBase",
+          "kind": "class",
+          "lines": 18,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_NumberRangeBase",
+          "kind": "class",
+          "lines": 102,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "IntParamType",
+          "kind": "class",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "IntRange",
+          "kind": "class",
+          "lines": 22,
+          "public": true,
+          "tested_by": [
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_types/test_IntRange.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_prompt.py"
+          ]
+        },
+        {
+          "name": "FloatParamType",
+          "kind": "class",
+          "lines": 6,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "FloatRange",
+          "kind": "class",
+          "lines": 41,
+          "public": true,
+          "tested_by": [
+            "tests/test_info_dict.py",
+            "tests/test_types/test_FloatRange.py"
+          ]
+        },
+        {
+          "name": "BoolParamType",
+          "kind": "class",
+          "lines": 67,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "UUIDParameterType",
+          "kind": "class",
+          "lines": 20,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "FileInfoDict",
+          "kind": "class",
+          "lines": 3,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "File",
+          "kind": "class",
+          "lines": 129,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_File.py",
+            "tests/typing/typing_path.py"
+          ]
+        },
+        {
+          "name": "_is_file_like",
+          "kind": "function",
+          "lines": 2,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "PathInfoDict",
+          "kind": "class",
+          "lines": 7,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "Path",
+          "kind": "class",
+          "lines": 193,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_commands.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_shell_completion.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_types/test_Path.py",
+            "tests/test_utils/test__detect_program_name.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/typing/typing_edit.py",
+            "tests/typing/typing_path.py"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "kind": "class",
+          "lines": 2,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "Tuple",
+          "kind": "class",
+          "lines": 51,
+          "public": true,
+          "tested_by": [
+            "tests/test_arguments.py",
+            "tests/test_defaults.py",
+            "tests/test_info_dict.py",
+            "tests/test_options.py",
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "_guess_type",
+          "kind": "function",
+          "lines": 33,
+          "public": false,
+          "tested_by": [
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "lines": 1,
+          "public": true,
+          "tested_by": [
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "lines": 3,
+          "public": true,
+          "tested_by": [
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "function",
+          "lines": 42,
+          "public": true,
+          "tested_by": [
+            "tests/test_types/test_convert_type.py"
+          ]
+        },
+        {
+          "name": "OptionHelpExtra",
+          "kind": "class",
+          "lines": 5,
+          "public": true,
+          "tested_by": []
+        }
+      ]
+    },
+    "src/click/utils.py": {
+      "lines": 676,
+      "symbols": [
+        {
+          "name": "_posixify",
+          "kind": "function",
+          "lines": 2,
+          "public": false,
+          "tested_by": []
+        },
+        {
+          "name": "_safecall",
+          "kind": "function",
+          "lines": 14,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "make_str",
+          "kind": "function",
+          "lines": 8,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_make_default_short_help",
+          "kind": "function",
+          "lines": 39,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_utils/test_make_default_short_help.py"
+          ]
+        },
+        {
+          "name": "_LazyFile",
+          "kind": "class",
+          "lines": 94,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_utils/test_LazyFile.py"
+          ]
+        },
+        {
+          "name": "_KeepOpenFile",
+          "kind": "class",
+          "lines": 39,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_termui.py",
+            "tests/test_utils/test_KeepOpenFile.py"
+          ]
+        },
+        {
+          "name": "echo",
+          "kind": "function",
+          "lines": 95,
+          "public": true,
+          "tested_by": [
+            "tests/test_abort_interrupt.py",
+            "tests/test_arguments.py",
+            "tests/test_basic.py",
+            "tests/test_chain.py",
+            "tests/test_command_decorators.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_defaults.py",
+            "tests/test_formatting.py",
+            "tests/test_imports.py",
+            "tests/test_normalization.py",
+            "tests/test_options.py",
+            "tests/test_stream_lifecycle.py",
+            "tests/test_termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_confirm.py",
+            "tests/test_utils/test_echo.py",
+            "tests/test_utils/test_echo_via_pager.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_prompt.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py",
+            "tests/typing/typing_password_option.py",
+            "tests/typing/typing_simple_example.py",
+            "tests/typing/typing_version_option.py"
+          ]
+        },
+        {
+          "name": "_get_binary_stream",
+          "kind": "function",
+          "lines": 15,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py",
+            "tests/test_testing.py"
+          ]
+        },
+        {
+          "name": "_get_text_stream",
+          "kind": "function",
+          "lines": 25,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "open_file",
+          "kind": "function",
+          "lines": 47,
+          "public": true,
+          "tested_by": [
+            "tests/test_utils/test_open_file.py"
+          ]
+        },
+        {
+          "name": "format_filename",
+          "kind": "function",
+          "lines": 40,
+          "public": true,
+          "tested_by": [
+            "tests/test_utils/test_format_filename.py"
+          ]
+        },
+        {
+          "name": "get_app_dir",
+          "kind": "function",
+          "lines": 47,
+          "public": true,
+          "tested_by": []
+        },
+        {
+          "name": "_PacifyFlushWrapper",
+          "kind": "class",
+          "lines": 27,
+          "public": false,
+          "tested_by": [
+            "tests/test_deprecations.py"
+          ]
+        },
+        {
+          "name": "_detect_program_name",
+          "kind": "function",
+          "lines": 53,
+          "public": false,
+          "tested_by": [
+            "tests/test_utils/test__detect_program_name.py"
+          ]
+        },
+        {
+          "name": "_expand_args",
+          "kind": "function",
+          "lines": 50,
+          "public": false,
+          "tested_by": [
+            "tests/test_utils/test__expand_args.py"
+          ]
+        },
+        {
+          "name": "__getattr__",
+          "kind": "function",
+          "lines": 20,
+          "public": false,
+          "tested_by": []
+        }
+      ]
+    }
+  },
+  "test_files": [
+    "tests/conftest.py",
+    "tests/test_abort_interrupt.py",
+    "tests/test_arguments.py",
+    "tests/test_basic.py",
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_compat.py",
+    "tests/test_context.py",
+    "tests/test_custom_classes.py",
+    "tests/test_defaults.py",
+    "tests/test_deprecations.py",
+    "tests/test_exceptions/__init__.py",
+    "tests/test_exceptions/test_FileError.py",
+    "tests/test_formatting.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_options.py",
+    "tests/test_parser.py",
+    "tests/test_shell_completion.py",
+    "tests/test_stream_lifecycle.py",
+    "tests/test_termui.py",
+    "tests/test_testing.py",
+    "tests/test_types/__init__.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py",
+    "tests/test_utils/__init__.py",
+    "tests/test_utils/test_KeepOpenFile.py",
+    "tests/test_utils/test_LazyFile.py",
+    "tests/test_utils/test__detect_program_name.py",
+    "tests/test_utils/test__expand_args.py",
+    "tests/test_utils/test_confirm.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_utils/test_echo_via_pager.py",
+    "tests/test_utils/test_format_filename.py",
+    "tests/test_utils/test_make_default_short_help.py",
+    "tests/test_utils/test_open_file.py",
+    "tests/test_utils/test_prompt.py",
+    "tests/test_utils/test_sentinel.py",
+    "tests/test_utils/test_style.py",
+    "tests/typing/typing_aliased_group.py",
+    "tests/typing/typing_confirmation_option.py",
+    "tests/typing/typing_edit.py",
+    "tests/typing/typing_group_kw_options.py",
+    "tests/typing/typing_help_option.py",
+    "tests/typing/typing_options.py",
+    "tests/typing/typing_password_option.py",
+    "tests/typing/typing_path.py",
+    "tests/typing/typing_progressbar.py",
+    "tests/typing/typing_prompt.py",
+    "tests/typing/typing_simple_example.py",
+    "tests/typing/typing_version_option.py"
+  ],
+  "totals": {
+    "source_files": 32,
+    "test_files": 59,
+    "public_symbols": 218
+  }
+}

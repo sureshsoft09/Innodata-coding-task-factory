@@ -1,0 +1,45 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -371,12 +371,17 @@
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    partial_match: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        partial_match: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.partial_match = partial_match
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -469,6 +474,22 @@
+                 if normalized == normed_value
+             )
+         except StopIteration:
++            if self.partial_match:
++                matches = [
++                    original
++                    for original, normalized in normalized_mapping.items()
++                    if normalized.startswith(normed_value)
++                ]
++                if len(matches) == 1:
++                    return matches[0]
++                elif len(matches) > 1:
++                    matches_str = ", ".join(str(m) for m in matches)
++                    self.fail(
++                        f"'{value}' is ambiguous. Possible matches: {matches_str}",
++                        param=param,
++                        ctx=ctx,
++                    )
++
+             self.fail(
+                 self.get_invalid_choice_message(value=value, ctx=ctx),
+                 param=param,

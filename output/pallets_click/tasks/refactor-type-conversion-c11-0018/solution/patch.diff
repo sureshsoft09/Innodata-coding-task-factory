@@ -1,0 +1,52 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1366,22 +1366,16 @@
+     if isinstance(guessed, tuple):
+         return Tuple(guessed)
+ 
++    try:
++        if guessed in TYPE_REGISTRY:
++            return TYPE_REGISTRY[guessed]
++    except TypeError:
++        pass
++
+     if isinstance(guessed, ParamType):
+         return guessed
+ 
+-    if guessed is str or guessed is None:
+-        return STRING
+-
+-    if guessed is int:
+-        return INT
+-
+-    if guessed is float:
+-        return FLOAT
+-
+-    if guessed is bool:
+-        return BOOL
+-
+-    if is_guessed:
++    if guessed is None or is_guessed:
+         return STRING
+ 
+     if __debug__:
+@@ -1429,6 +1423,18 @@
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++TYPE_REGISTRY: dict[t.Any, ParamType[t.Any]] = {
++    str: STRING,
++    int: INT,
++    float: FLOAT,
++    bool: BOOL,
++}
++
++
++def register_type(python_type: t.Any, param_type: ParamType[t.Any]) -> None:
++    """Register a Python type to a ParamType in TYPE_REGISTRY."""
++    TYPE_REGISTRY[python_type] = param_type
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

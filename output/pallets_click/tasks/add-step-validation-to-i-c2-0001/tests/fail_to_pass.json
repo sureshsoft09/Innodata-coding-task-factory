@@ -1,0 +1,13 @@
+[
+  "tests/test_tf_intrange_step.py::test_intrange_step_attribute",
+  "tests/test_tf_intrange_step.py::test_intrange_step_clamp_invalid",
+  "tests/test_tf_intrange_step.py::test_intrange_step_clamp_valid",
+  "tests/test_tf_intrange_step.py::test_intrange_step_cli",
+  "tests/test_tf_intrange_step.py::test_intrange_step_invalid",
+  "tests/test_tf_intrange_step.py::test_intrange_step_invalid_no_max",
+  "tests/test_tf_intrange_step.py::test_intrange_step_negative_value",
+  "tests/test_tf_intrange_step.py::test_intrange_step_negative_value_invalid",
+  "tests/test_tf_intrange_step.py::test_intrange_step_requires_min",
+  "tests/test_tf_intrange_step.py::test_intrange_step_valid",
+  "tests/test_tf_intrange_step.py::test_intrange_step_valid_with_max"
+]

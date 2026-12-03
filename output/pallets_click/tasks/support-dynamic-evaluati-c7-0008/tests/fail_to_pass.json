@@ -1,0 +1,6 @@
+[
+  "tests/test_command_hidden.py::test_command_hidden_type_hint",
+  "tests/test_command_hidden.py::test_dynamic_hidden_in_help",
+  "tests/test_command_hidden.py::test_dynamic_hidden_to_info_dict",
+  "tests/test_command_hidden.py::test_group_format_commands_dynamic_hidden"
+]

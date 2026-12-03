@@ -1,0 +1,11 @@
+{
+  "task_id": "add-ema-smoothing-to-pro-c1-0003",
+  "reasons": [
+    "G0_structure: unsafe code in src/click/_termui_impl.py: reads secrets/env dumps",
+    "G1_starting_state: not run: an earlier gate failed",
+    "G2_reference: not run: an earlier gate failed",
+    "G3_mutation: not run: an earlier gate failed",
+    "G4_partial: required but skipped",
+    "G5_clarity: required but skipped"
+  ]
+}

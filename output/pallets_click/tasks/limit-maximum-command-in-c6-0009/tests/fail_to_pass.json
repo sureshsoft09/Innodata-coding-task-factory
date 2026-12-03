@@ -1,0 +1,8 @@
+[
+  "tests/test_tf_max_invocations.py::test_max_invocations_callable",
+  "tests/test_tf_max_invocations.py::test_max_invocations_default_none",
+  "tests/test_tf_max_invocations.py::test_max_invocations_enforced",
+  "tests/test_tf_max_invocations.py::test_max_invocations_exception_in_callback",
+  "tests/test_tf_max_invocations.py::test_max_invocations_negative",
+  "tests/test_tf_max_invocations.py::test_max_invocations_zero"
+]

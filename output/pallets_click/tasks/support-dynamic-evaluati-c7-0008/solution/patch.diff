@@ -1,0 +1,39 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1030,7 +1030,7 @@
+     add_help_option: bool
+     _help_option: Option | None
+     no_args_is_help: bool
+-    hidden: bool
++    hidden: bool | cabc.Callable[[Context], bool]
+     deprecated: bool | str
+ 
+     def __init__(
+@@ -1045,7 +1045,7 @@
+         options_metavar: str | None = "[OPTIONS]",
+         add_help_option: bool = True,
+         no_args_is_help: bool = False,
+-        hidden: bool = False,
++        hidden: bool | cabc.Callable[[Context], bool] = False,
+         deprecated: bool | str = False,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+@@ -1084,7 +1084,7 @@
+             "help": self.help,
+             "epilog": self.epilog,
+             "short_help": self.short_help,
+-            "hidden": self.hidden,
++            "hidden": self.hidden(ctx) if callable(self.hidden) else self.hidden,
+             "deprecated": self.deprecated,
+         }
+ 
+@@ -1985,7 +1985,7 @@
+             # What is this, the tool lied about a command.  Ignore it
+             if cmd is None:
+                 continue
+-            if cmd.hidden:
++            if cmd.hidden(ctx) if callable(cmd.hidden) else cmd.hidden:
+                 continue
+ 
+             commands.append((subcommand, cmd))

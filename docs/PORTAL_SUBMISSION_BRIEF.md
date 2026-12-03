@@ -28,3 +28,11 @@ Unlike naive LLM prompting—which frequently produces unrunnable patches, weak 
 - **Task Interface & Sandboxing:** Harbor `0.25.0` (`harbor==0.25.*`), Docker Engine, GCP Compute Engine Linux VM
 - **AI / Models:** Google Cloud Vertex AI (`google-genai` SDK via ADC: `gemini-3.1-pro-preview`, `gemini-3.8-flash`), optional LiteLLM gateway, Google ADK + FastMCP tool servers (`repo-tools`, `sandbox-exec`, `test-tools`, `harbor-tools`)
 - **Inspection Dashboard & Reporting:** FastAPI, Uvicorn, React 18, TypeScript, Vite, static offline HTML/Markdown reports
+
+## Verified Production Results (`pallets/click` @ `8.5.1`)
+- **Baseline:** `2,434` passing pytest nodes (`0` failing, `0` flaky across 3 Docker runs) at commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`.
+- **Yield & Harbor Grading:** **`8 / 10` shipped (`80%` yield)**; **`8 / 8` Harbor `0.25.0` verified** (`harbor lint` clean, `nop = 0.0`, `oracle = 1.0`).
+- **Proof of Gate Filtering:** `2` candidates cleanly rejected with full evidence — `preserve-explicit-newlin-c4-0005` caught at `G4` (partial solution passed hidden tests) and `add-ema-smoothing-to-pro-c1-0003` caught at `G0` (conservative safety screen).
+- **Meaningful Variation:** **7 distinct categories** (`C2`, `C5`, `C6`, `C7`, `C8`, `C10`, `C11`), **3 difficulty tiers** (`3 easy`, `4 medium`, `1 hard`), **2 non-history strategies** (`6 S2`, `2 S3`), mean pairwise instruction diversity distance **`0.815`** (min `0.685`).
+- **Test Strength:** Mean AST mutation kill rate **`97.2%`** (min **`85.7%`**, 6/8 tasks at **`100%`**); 100% of partial solutions caught across all shipped tasks; all shipped tasks scored `5/5` on independent `G5` clarity/realism review.
+- **Cost Efficiency:** **`$0.92` per shipped task** (`$7.37` task-level / `$7.76` total including planning, `2.18M` tokens, well within `$12.00` budget cap).

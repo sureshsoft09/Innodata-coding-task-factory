@@ -1,0 +1,35 @@
+{
+  "task_id": "support-unambiguous-part-c5-0002",
+  "title": "Support unambiguous partial matches in Choice",
+  "strategy": "S2_rule_mutation",
+  "category": "C5_search_filter_sort",
+  "difficulty": "medium",
+  "rules": [
+    "Add `partial_match` parameter to `Choice.__init__` (default `False`).",
+    "In `convert`, if the value is not an exact match but `partial_match=True`, find all choices that start with the input `value` (respecting `case_sensitive`).",
+    "If exactly one choice matches, return it as the successful conversion.",
+    "If multiple choices match, raise a validation error via `self.fail` with message: `\"'{value}' is ambiguous. Possible matches: {matches}\"` (where `{matches}` is a comma-separated list of matching choices)."
+  ],
+  "repo": "pallets_click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "fail_to_pass_count": 12,
+  "pass_to_pass_count": 2435,
+  "diff_stats": {
+    "files_changed": 1,
+    "lines_added": 22,
+    "lines_removed": 1
+  },
+  "gates": {
+    "G0_structure": "pass",
+    "G1_starting_state": "pass",
+    "G2_reference": "pass",
+    "G3_mutation": "pass",
+    "G4_partial": "pass",
+    "G5_clarity": "pass",
+    "G5b_harbor": "pass",
+    "G6_agents": "skipped"
+  },
+  "generator": "task-factory 0.2.0"
+}

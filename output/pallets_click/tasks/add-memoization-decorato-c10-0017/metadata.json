@@ -1,0 +1,36 @@
+{
+  "task_id": "add-memoization-decorato-c10-0017",
+  "title": "Add memoization decorator for shell completion",
+  "strategy": "S3_extension_point",
+  "category": "C10_caching",
+  "difficulty": "medium",
+  "rules": [
+    "Add a `memoize_completion` decorator in `src/click/shell_completion.py`.",
+    "The decorator wraps a completion function with signature `(ctx, param, incomplete)`.",
+    "It must use `ctx.meta.setdefault('completion_cache', {})` to store cached results.",
+    "The cache key must be the tuple `(param.name, incomplete)`.",
+    "If the key exists in the cache, return the cached list; otherwise, call the wrapped function, store the result, and return it."
+  ],
+  "repo": "pallets_click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "fail_to_pass_count": 8,
+  "pass_to_pass_count": 2434,
+  "diff_stats": {
+    "files_changed": 1,
+    "lines_added": 23,
+    "lines_removed": 0
+  },
+  "gates": {
+    "G0_structure": "pass",
+    "G1_starting_state": "pass",
+    "G2_reference": "pass",
+    "G3_mutation": "pass",
+    "G4_partial": "pass",
+    "G5_clarity": "pass",
+    "G5b_harbor": "pass",
+    "G6_agents": "skipped"
+  },
+  "generator": "task-factory 0.2.0"
+}

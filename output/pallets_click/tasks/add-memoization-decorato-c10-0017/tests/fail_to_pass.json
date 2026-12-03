@@ -1,0 +1,10 @@
+[
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_basic",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_different_ctx",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_different_incomplete",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_different_param",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_existing_cache",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_metadata",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_none_return",
+  "tests/test_tf_memoize_completion.py::test_memoize_completion_signature"
+]

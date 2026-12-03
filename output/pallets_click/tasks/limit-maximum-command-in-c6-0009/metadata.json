@@ -1,0 +1,35 @@
+{
+  "task_id": "limit-maximum-command-in-c6-0009",
+  "title": "Limit maximum command invocations per Context",
+  "strategy": "S2_rule_mutation",
+  "category": "C6_state_machine",
+  "difficulty": "easy",
+  "rules": [
+    "Add `max_invocations` parameter to `Context.__init__` (default `None`).",
+    "Initialize `self.invocation_count = 0` in `Context.__init__`.",
+    "In `Context.invoke`, increment `self.invocation_count` by 1.",
+    "If `max_invocations` is set and `self.invocation_count > self.max_invocations`, raise `RuntimeError(\"Maximum command invocations exceeded\")`."
+  ],
+  "repo": "pallets_click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "fail_to_pass_count": 6,
+  "pass_to_pass_count": 2434,
+  "diff_stats": {
+    "files_changed": 1,
+    "lines_added": 9,
+    "lines_removed": 0
+  },
+  "gates": {
+    "G0_structure": "pass",
+    "G1_starting_state": "pass",
+    "G2_reference": "pass",
+    "G3_mutation": "pass",
+    "G4_partial": "pass",
+    "G5_clarity": "pass",
+    "G5b_harbor": "pass",
+    "G6_agents": "skipped"
+  },
+  "generator": "task-factory 0.2.0"
+}

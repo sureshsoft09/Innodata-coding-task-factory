@@ -4,6 +4,20 @@ Task Factory is an automated, reusable pipeline that turns a real, pinned softwa
 
 > **Target repository:** [`pallets/click`](https://github.com/pallets/click) pinned at release tag `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, `BSD-3-Clause`). Every generated task starts from this unmodified real commit and introduces new features or rule changes (`S2` Rule Mutation + `S3` Extension Points) that do not exist upstream.
 
+## Verified Production Results (`pallets/click` @ `8.5.1`)
+
+All curated task packages, rejected candidates, gate evidence JSONs, Harbor `0.25.0` logs, and offline HTML/Markdown reports are committed directly under [`output/pallets_click/`](output/pallets_click/report/REPORT.md):
+
+| Metric | Verified Result |
+|---|---|
+| Baseline commit & tests | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` — **2,434 passing**, 0 failing, 0 flaky (3× Docker) |
+| Shipped / Candidates | **8 / 10** (**80% yield**; 2 rejected cleanly at `G0` and `G4`) |
+| **Harbor `0.25.0` Verified** | **8 / 8** (`harbor lint` clean, `nop = 0.0`, `oracle = 1.0`) |
+| Meaningful Variation | **7 distinct categories** (`C2`, `C5`, `C6`, `C7`, `C8`, `C10`, `C11`), **3 difficulties** (3 easy, 4 medium, 1 hard), **2 strategies** (6 `S2`, 2 `S3`) |
+| Instruction Diversity Distance | **0.815 mean** (min `0.685`) |
+| **AST Mutation Kill Rate (`G3`)** | **97.2% mean** (min `85.7%`; 6/8 tasks at `100%`) |
+| Cost & Token Efficiency | **$0.92 / shipped task** ($7.37 task-level / $7.76 total including planning, 2.18M tokens) |
+
 ---
 
 ## Validation Pipeline & Anti-Shortcut Gates

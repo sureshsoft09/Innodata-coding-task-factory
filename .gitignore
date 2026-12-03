@@ -17,9 +17,12 @@ dist/
 work/
 .tf_cache/
 
-# generated output: commit only curated samples (see output/README.md)
+# generated output: commit only curated submission outputs (see output/README.md)
 output/*/
 !output/README.md
+!output/pallets_click/
+!output/pallets_click/**
+output/pallets_click/drafts/
 
 # frontend
 frontend/node_modules/

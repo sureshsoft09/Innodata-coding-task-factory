@@ -1,0 +1,38 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    confirmation_retries: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    confirmation_retries: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    confirmation_retries: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -284,6 +287,10 @@
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        if confirmation_retries is not None:
++            confirmation_retries -= 1
++            if confirmation_retries <= 0:
++                raise Abort()
+ 
+ 
+ def confirm(

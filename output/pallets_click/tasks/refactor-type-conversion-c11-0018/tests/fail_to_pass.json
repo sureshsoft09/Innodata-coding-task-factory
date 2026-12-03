@@ -1,0 +1,13 @@
+[
+  "tests/test_tf_type_registry.py::test_convert_type_instance_fallback",
+  "tests/test_tf_type_registry.py::test_convert_type_none",
+  "tests/test_tf_type_registry.py::test_convert_type_param_type_instance",
+  "tests/test_tf_type_registry.py::test_convert_type_tuple",
+  "tests/test_tf_type_registry.py::test_convert_type_unhashable_ty",
+  "tests/test_tf_type_registry.py::test_convert_type_uninstantiated_param_type",
+  "tests/test_tf_type_registry.py::test_convert_type_unmapped_default",
+  "tests/test_tf_type_registry.py::test_convert_type_unmapped_ty",
+  "tests/test_tf_type_registry.py::test_initial_registry",
+  "tests/test_tf_type_registry.py::test_overwrite_default_type",
+  "tests/test_tf_type_registry.py::test_register_type"
+]

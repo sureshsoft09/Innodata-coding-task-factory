@@ -1,0 +1,15 @@
+[
+  "tests/test_tf_max_multiple.py::test_max_multiple_default_exceeds_limit",
+  "tests/test_tf_max_multiple.py::test_max_multiple_envvar_exceeds_limit",
+  "tests/test_tf_max_multiple.py::test_max_multiple_exceeds_limit",
+  "tests/test_tf_max_multiple.py::test_max_multiple_flag",
+  "tests/test_tf_max_multiple.py::test_max_multiple_init_signature",
+  "tests/test_tf_max_multiple.py::test_max_multiple_nargs",
+  "tests/test_tf_max_multiple.py::test_max_multiple_no_values",
+  "tests/test_tf_max_multiple.py::test_max_multiple_none",
+  "tests/test_tf_max_multiple.py::test_max_multiple_none_multiple_false",
+  "tests/test_tf_max_multiple.py::test_max_multiple_requires_multiple",
+  "tests/test_tf_max_multiple.py::test_max_multiple_valid_config",
+  "tests/test_tf_max_multiple.py::test_max_multiple_within_limit",
+  "tests/test_tf_max_multiple.py::test_max_multiple_zero"
+]

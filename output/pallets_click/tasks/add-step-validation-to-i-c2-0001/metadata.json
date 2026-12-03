@@ -1,0 +1,35 @@
+{
+  "task_id": "add-step-validation-to-i-c2-0001",
+  "title": "Add step validation to IntRange",
+  "strategy": "S2_rule_mutation",
+  "category": "C2_validation",
+  "difficulty": "easy",
+  "rules": [
+    "Add `step` parameter to `IntRange` constructor (default `None`).",
+    "If `step` is provided but `min` is `None`, raise `TypeError(\"step requires a minimum value\")` in `__init__`.",
+    "In `convert`, if `step` is provided, validate that `(value - self.min) % self.step == 0`.",
+    "If the step check fails, call `self.fail(f\"{value} is not a valid step. Must be a multiple of {self.step} from {self.min}.\", param, ctx)`."
+  ],
+  "repo": "pallets_click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "fail_to_pass_count": 11,
+  "pass_to_pass_count": 2435,
+  "diff_stats": {
+    "files_changed": 1,
+    "lines_added": 30,
+    "lines_removed": 0
+  },
+  "gates": {
+    "G0_structure": "pass",
+    "G1_starting_state": "pass",
+    "G2_reference": "pass",
+    "G3_mutation": "pass",
+    "G4_partial": "pass",
+    "G5_clarity": "pass",
+    "G5b_harbor": "pass",
+    "G6_agents": "skipped"
+  },
+  "generator": "task-factory 0.2.0"
+}

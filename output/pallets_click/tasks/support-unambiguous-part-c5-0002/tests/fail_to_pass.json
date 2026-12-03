@@ -1,0 +1,14 @@
+[
+  "tests/test_tf_choice_partial_match.py::test_choice_ambiguous_prefix_match",
+  "tests/test_tf_choice_partial_match.py::test_choice_ambiguous_prefix_match_with_param_and_ctx",
+  "tests/test_tf_choice_partial_match.py::test_choice_ambiguous_prefix_preserves_order",
+  "tests/test_tf_choice_partial_match.py::test_choice_case_insensitive_prefix_match",
+  "tests/test_tf_choice_partial_match.py::test_choice_case_sensitive_prefix_match",
+  "tests/test_tf_choice_partial_match.py::test_choice_exact_match_with_partial_enabled",
+  "tests/test_tf_choice_partial_match.py::test_choice_no_prefix_match",
+  "tests/test_tf_choice_partial_match.py::test_choice_non_string_choices",
+  "tests/test_tf_choice_partial_match.py::test_choice_partial_match_init",
+  "tests/test_tf_choice_partial_match.py::test_choice_partial_match_prefix_only",
+  "tests/test_tf_choice_partial_match.py::test_choice_token_normalize_func",
+  "tests/test_tf_choice_partial_match.py::test_choice_unique_prefix_match"
+]

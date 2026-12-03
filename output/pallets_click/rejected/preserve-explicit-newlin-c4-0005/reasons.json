@@ -1,0 +1,6 @@
+{
+  "task_id": "preserve-explicit-newlin-c4-0005",
+  "reasons": [
+    "G4_partial: partial solutions pass tests: ['no_param']"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "candidates": 10,
+  "shipped": 8,
+  "rejected": 2,
+  "yield": 0.8,
+  "harbor_verified": 8,
+  "rejected_at_gate": {
+    "G0_structure": 1,
+    "G4_partial": 1
+  },
+  "shipped_by_category": {
+    "C10_caching": 1,
+    "C2_validation": 2,
+    "C6_state_machine": 1,
+    "C8_configuration": 1,
+    "C11_architecture_refactor": 1,
+    "C7_permissions": 1,
+    "C5_search_filter_sort": 1
+  },
+  "shipped_by_difficulty": {
+    "medium": 4,
+    "easy": 3,
+    "hard": 1
+  },
+  "shipped_by_strategy": {
+    "S3_extension_point": 2,
+    "S2_rule_mutation": 6
+  },
+  "mutation_kill_rate_mean": 0.972,
+  "mutation_kill_rate_min": 0.857,
+  "total_cost_usd": 7.371,
+  "cost_per_shipped_task_usd": 0.9214,
+  "total_tokens": 2116159,
+  "total_duration_s": 3946.5,
+  "diversity": {
+    "mean_instruction_distance": 0.815,
+    "min_instruction_distance": 0.685,
+    "unique_categories": 7,
+    "unique_strategies": 2
+  }
+}

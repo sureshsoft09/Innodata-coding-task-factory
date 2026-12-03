@@ -1,0 +1,40 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import functools
+ import os
+ import re
+ import typing as t
+@@ -53,6 +54,28 @@
+         return 0
+ 
+     return 1
++
++
++def memoize_completion(
++    f: t.Callable[[Context, Parameter, str], t.Any],
++) -> t.Callable[[Context, Parameter, str], t.Any]:
++    """Decorator to memoize a completion function.
++
++    The cache is stored on ``ctx.meta["completion_cache"]`` and is scoped
++    to the current context. The cache key is ``(param.name, incomplete)``.
++    """
++    @functools.wraps(f)
++    def wrapper(ctx: Context, param: Parameter, incomplete: str) -> t.Any:
++        cache = ctx.meta.setdefault("completion_cache", {})
++        key = (param.name, incomplete)
++        if key in cache:
++            return cache[key]
++
++        result = f(ctx, param, incomplete)
++        cache[key] = result
++        return result
++
++    return wrapper
+ 
+ 
+ if t.TYPE_CHECKING:
