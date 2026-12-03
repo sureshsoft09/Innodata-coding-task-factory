@@ -2603,10 +2603,36 @@
     },
     {
       "gate": "G6_agents",
-      "status": "skipped",
-      "summary": "run separately with `taskfactory evaluate` (Harbor + agents)",
-      "details": {},
-      "duration_s": 0.0
+      "status": "pass",
+      "summary": "terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.00 [FAILED]",
+      "details": {
+        "runs": [
+          {
+            "agent": "terminus-2",
+            "model": "vertex_ai/gemini-3.8-flash",
+            "reward": 1.0,
+            "timed_out": false,
+            "returncode": 0,
+            "duration_s": 293.29,
+            "cost_usd": 0.20550037499999996,
+            "n_input_tokens": 771331,
+            "n_output_tokens": 23077
+          },
+          {
+            "agent": "terminus-2",
+            "model": "vertex_ai/gemini-3.1-flash-lite",
+            "reward": 0.0,
+            "timed_out": false,
+            "returncode": 0,
+            "duration_s": 45.89,
+            "cost_usd": 0.005486224999999999,
+            "n_input_tokens": 14591,
+            "n_output_tokens": 1836
+          }
+        ],
+        "mean_reward": 0.5
+      },
+      "duration_s": 339.18
     }
   ],
   "shipped": true,

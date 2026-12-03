@@ -1,0 +1,14 @@
+{
+  "task": "refactor-type-conversion-c11-0018",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.1-flash-lite",
+  "reward": 0.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 45.89,
+  "cost_usd": 0.005486224999999999,
+  "n_input_tokens": 14591,
+  "n_output_tokens": 1836,
+  "trial_dir": "refactor-type-conversion-c11-001__GmTyUrD"
+}

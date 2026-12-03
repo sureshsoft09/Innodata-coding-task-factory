@@ -1,0 +1,14 @@
+{
+  "task": "limit-maximum-command-in-c6-0009",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.8-flash",
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 255.64,
+  "cost_usd": 0.177645525,
+  "n_input_tokens": 546702,
+  "n_output_tokens": 13849,
+  "trial_dir": "limit-maximum-command-in-c6-0009__paigYR9"
+}

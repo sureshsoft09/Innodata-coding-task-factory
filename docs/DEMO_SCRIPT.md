@@ -48,5 +48,9 @@
 - **Call out the exact verified numbers:**
   - **Yield & Verification:** **`8 / 10` shipped (`80%` yield)**; **`8 / 8` Harbor `0.25.0` verified** (`nop = 0.0`, `oracle = 1.0`).
   - **Meaningful Variation:** **7 distinct categories** (`C2`, `C5`, `C6`, `C7`, `C8`, `C10`, `C11`), **3 difficulty tiers** (`3 easy`, `4 medium`, `1 hard`), **2 strategies** (`6 S2`, `2 S3`), mean pairwise instruction diversity distance **`0.815`** (min `0.685`).
+  - **G6 Real Coding Agent Evaluation (Harbor `0.25.0`, 32 trials, 0 exceptions):**
+    - `terminus-2` (`gemini-3.1-flash-lite`): **25% pass@1 (`0.405` mean reward)** — 2 solved, 2 partial (`0.9091` on `IntRange` clamp/step interaction, `0.3333` on `Choice` prefix ambiguity), 4 failed (`$0.09`, `3m 21s`).
+    - `terminus-2` (`gemini-3.8-flash`): **100% pass@1 (`1.000` mean reward)** — all 8/8 solved from scratch reading only `instruction.md` (`$2.59`, `16m 23s`, `252s`–`626s`).
+    - **+75 percentage point model separation** + live proof of fractional reward grading & 100% task solvability!
   - **Efficiency:** **`$0.92` / shipped task** (`$7.37` task-level / `$7.76` total including planning, `2.18M` tokens, under `$12.00` cap).
   - **Honesty close:** State limitations transparently (`LIMITATIONS.md`: Python-only G3 mutation, equivalent mutants, conservative file-level safety scan, single-repo scope) and point to `MANUAL_INTERVENTIONS.md` (zero manual edits to shipped packages) and `REUSED_COMPONENTS.md`.

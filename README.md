@@ -17,6 +17,19 @@ All curated task packages, rejected candidates, gate evidence JSONs, Harbor `0.2
 | Instruction Diversity Distance | **0.815 mean** (min `0.685`) |
 | **AST Mutation Kill Rate (`G3`)** | **97.2% mean** (min `85.7%`; 6/8 tasks at `100%`) |
 | Cost & Token Efficiency | **$0.92 / shipped task** ($7.37 task-level / $7.76 total including planning, 2.18M tokens) |
+| **G6 Agent Evaluation (Harbor `0.25.0`, 32 trials, 0 crashes)** | `nop`: **0.000** \| `gemini-3.1-flash-lite`: **25% pass@1 (0.405 mean reward)** \| `gemini-3.8-flash`: **100% pass@1 (1.000)** \| `oracle`: **1.000** |
+
+### G6 Real Coding Agent Evaluation Leaderboard (`terminus-2` via Harbor `0.25.0`)
+
+| Agent / Model | Evaluated | Solved (`1.0`) | Partial (`0 < r < 1`) | Failed (`0.0`) | Pass@1 | Mean Reward | Runtime | Eval Cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `nop` (no changes) | 8 | 0 | 0 | 8 | 0% | **0.000** | — | $0.00 |
+| `terminus-2` (`vertex_ai/gemini-3.1-flash-lite`) | 8 | 2 | 2 (`0.909`, `0.333`) | 4 | **25%** | **0.405** | 3m 21s | $0.09 |
+| `terminus-2` (`vertex_ai/gemini-3.8-flash`) | 8 | 8 | 0 | 0 | **100%** | **1.000** | 16m 23s | $2.59 |
+| `oracle` (reference patch) | 8 | 8 | 0 | 0 | 100% | **1.000** | — | $0.00 |
+
+- **Proves solvability & clarity:** `gemini-3.8-flash` independently solved **8 / 8** tasks reading only `instruction.md` (passing all `fail_to_pass` tests and all 2,434+ regression tests; solve times 252 s–626 s).
+- **Proves model discrimination & fractional grading:** `gemini-3.1-flash-lite` dropped by **−75 percentage points (`−0.595` mean reward)**, failing on large-file edits (`core.py` / `types.py`), subtle clamp-vs-step interactions (`0.9091` = 10/11 tests), and prefix-ambiguity rules (`0.3333` = 4/12 tests).
 
 ---
 

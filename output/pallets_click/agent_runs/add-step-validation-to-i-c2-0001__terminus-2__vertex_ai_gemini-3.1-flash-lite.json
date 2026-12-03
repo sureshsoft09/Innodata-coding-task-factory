@@ -1,0 +1,14 @@
+{
+  "task": "add-step-validation-to-i-c2-0001",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.1-flash-lite",
+  "reward": 0.9091,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 100.58,
+  "cost_usd": 0.010604625000000001,
+  "n_input_tokens": 46923,
+  "n_output_tokens": 3504,
+  "trial_dir": "add-step-validation-to-i-c2-0001__cHhBQpk"
+}

@@ -1,0 +1,14 @@
+{
+  "task": "support-dynamic-evaluati-c7-0008",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.8-flash",
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 484.94,
+  "cost_usd": 0.28095397499999997,
+  "n_input_tokens": 978930,
+  "n_output_tokens": 15338,
+  "trial_dir": "support-dynamic-evaluati-c7-0008__RST3FGJ"
+}

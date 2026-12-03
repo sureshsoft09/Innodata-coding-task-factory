@@ -1,0 +1,14 @@
+{
+  "task": "support-unambiguous-part-c5-0002",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.1-flash-lite",
+  "reward": 0.3333,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 89.56,
+  "cost_usd": 0.011976400000000002,
+  "n_input_tokens": 64231,
+  "n_output_tokens": 3685,
+  "trial_dir": "support-unambiguous-part-c5-0002__guyFqn9"
+}

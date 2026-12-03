@@ -9,15 +9,22 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 | Task | Category | Strategy | G0 | G1 | G2 | G3 | G4 | G5 | G5b | G6 | Shipped |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | add-ema-smoothing-to-pro-c1-0003 | C1_business_rule | S2_rule_mutation | FAIL | skip | skip | skip | skip | skip | skip | skip | no |
-| add-memoization-decorato-c10-0017 | C10_caching | S3_extension_point | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| add-step-validation-to-i-c2-0001 | C2_validation | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| enforce-a-maximum-limit--c2-0007 | C2_validation | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| limit-maximum-command-in-c6-0009 | C6_state_machine | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| limit-retries-for-confir-c8-0006 | C8_configuration | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
+| add-memoization-decorato-c10-0017 | C10_caching | S3_extension_point | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| add-step-validation-to-i-c2-0001 | C2_validation | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| enforce-a-maximum-limit--c2-0007 | C2_validation | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| limit-maximum-command-in-c6-0009 | C6_state_machine | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| limit-retries-for-confir-c8-0006 | C8_configuration | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
 | preserve-explicit-newlin-c4-0005 | C4_transformation | S2_rule_mutation | PASS | PASS | PASS | PASS | FAIL | PASS | skip | skip | no |
-| refactor-type-conversion-c11-0018 | C11_architecture_refactor | S3_extension_point | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| support-dynamic-evaluati-c7-0008 | C7_permissions | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
-| support-unambiguous-part-c5-0002 | C5_search_filter_sort | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | skip | YES |
+| refactor-type-conversion-c11-0018 | C11_architecture_refactor | S3_extension_point | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| support-dynamic-evaluati-c7-0008 | C7_permissions | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+| support-unambiguous-part-c5-0002 | C5_search_filter_sort | S2_rule_mutation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | YES |
+
+## G6 Coding Agent Evaluation (Harbor 0.25)
+
+| Agent / Model | Evaluated | Solved (1.0) | Partial | Failed (0.0) | Pass@1 | Mean Reward | By Difficulty |
+|---|---|---|---|---|---|---|---|
+| terminus-2 (vertex_ai/gemini-3.1-flash-lite) | 8 | 2 | 2 | 4 | 25% | 0.405 | easy: 0/3, medium: 2/4, hard: 0/1 |
+| terminus-2 (vertex_ai/gemini-3.8-flash) | 8 | 8 | 0 | 0 | 100% | 1.000 | easy: 3/3, medium: 4/4, hard: 1/1 |
 
 ## Details
 
@@ -40,7 +47,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=1.00 [SOLVED]
 
 ### add-step-validation-to-i-c2-0001: Add step validation to IntRange (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -51,7 +58,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.91 [PARTIAL]
 
 ### enforce-a-maximum-limit--c2-0007: Enforce a maximum limit on multiple options (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -61,7 +68,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.00 [FAILED]
 
 ### limit-maximum-command-in-c6-0009: Limit maximum command invocations per Context (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -71,7 +78,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.00 [FAILED]
 
 ### limit-retries-for-confir-c8-0006: Limit retries for confirmation prompts (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -81,7 +88,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=1.00 [SOLVED]
 
 ### preserve-explicit-newlin-c4-0005: Preserve explicit newlines when wrapping text (REJECTED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -102,7 +109,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.00 [FAILED]
 
 ### support-dynamic-evaluati-c7-0008: Support dynamic evaluation of command visibility (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -112,7 +119,7 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.00 [FAILED]
 
 ### support-unambiguous-part-c5-0002: Support unambiguous partial matches in Choice (SHIPPED)
 - **G0_structure** [PASS] structure ok, no leaks, safety screen clean
@@ -123,4 +130,4 @@ Mean mutation kill rate (shipped): 0.972 | Mean instruction diversity distance: 
 - **G4_partial** [PASS] all 3 partial solutions caught
 - **G5_clarity** [PASS] score 5/5, no unspecified tested behaviour, realistic
 - **G5b_harbor** [PASS] Harbor 0.25 verified: nop=0.0, oracle=1.0
-- **G6_agents** [skip] run separately with `taskfactory evaluate` (Harbor + agents)
+- **G6_agents** [PASS] terminus-2(vertex_ai/gemini-3.8-flash)=1.00 [SOLVED]; terminus-2(vertex_ai/gemini-3.1-flash-lite)=0.33 [PARTIAL]

@@ -36,7 +36,9 @@ This file is the single place to see what is done and what is left. Update it at
 | 23 | 03 Dec | **Live Production Run on `pallets/click` completed:** **8 / 10 shipped (`80%` yield), 8 / 8 Harbor `0.25.0` verified (`nop=0.0`, `oracle=1.0`)**, 7 categories, 3 difficulties, `97.2%` mean mutation kill rate, `0.815` diversity distance, `$0.92` / shipped task | `output/pallets_click/` |
 | 24 | 03 Dec | **Manual spot-check of all 8 shipped `pallets/click` tasks:** verified instructions, diffs, manifests, and Harbor logs clean (zero manual edits required) | `MANUAL_INTERVENTIONS.md` |
 | 25 | 03 Dec | **Root `Dockerfile` verified** (`docker build` + `docker run --rm task-factory smoke` → `SMOKE OK` in 19 s); **React dashboard built cleanly** (`tsc -b && vite build`) + FastAPI verified against `output/pallets_click/` | `Dockerfile`, `frontend/`, `backend/` |
-| 26 | 03 Dec | **All submission docs updated** (`README.md`, `ARCHITECTURE.md`, `LIMITATIONS.md`, `REUSED_COMPONENTS.md`, `MANUAL_INTERVENTIONS.md`, `docs/PORTAL_SUBMISSION_BRIEF.md`, `docs/DEMO_SCRIPT.md`) and `taskfactory-vm` stopped to prevent idle billing | repo root & `docs/` |
+| 26 | 03 Dec | **Public GitHub repo pushed** (`https://github.com/sureshsoft09/Innodata-coding-task-factory`, SSH `main`) with secret scan clean (`0` hits) | GitHub `origin/main` |
+| 27 | 03 Dec | **G6 2-Model Real Coding Agent Evaluation via Harbor `0.25.0` (`terminus-2`, 0 exceptions):** `gemini-3.8-flash` **8/8 (100% pass@1, 1.000 mean reward, $2.59, 16m 23s)** vs `gemini-3.1-flash-lite` **2/8 (25% pass@1, 0.405 mean reward, 2 partial [0.9091, 0.3333], $0.09, 3m 21s)** — **+75 pp model discrimination**; integrated into `evidence/`, `REPORT.md`, `index.html`, `metrics.json`, and React dashboard | `output/pallets_click/agent_runs/`, `output/pallets_click/report/` |
+| 28 | 03 Dec | **All submission docs finalized** with G6 results and `taskfactory-vm` stopped (`TERMINATED`) to prevent idle billing | repo root & `docs/` |
 
 ## 2. Test results (latest)
 
@@ -93,9 +95,9 @@ Chosen compulsory repo: **`pallets/click`** (Python / `pytest` / `BSD-3-Clause`)
 
 | # | Priority | Activity | Owner | Target | Status |
 |---|---|---|---|---|---|
-| 1 | P0 | Push `main` (including curated `output/pallets_click/`) to public GitHub repo `https://github.com/sureshsoft09/Innodata-coding-task-factory` | User (auth) | 3–4 Dec | ready to push |
-| 2 | P1 | Optional `G6`: run a real coding agent via Harbor on 3–5 `pallets/click` tasks for difficulty calibration curve | User decision | 4 Dec | optional |
+| 1 | P0 | Push `main` (including curated `output/pallets_click/` + G6 2-model results) to public GitHub repo `https://github.com/sureshsoft09/Innodata-coding-task-factory` | User + Antigravity | 3 Dec | **done** |
+| 2 | P1 | Gate `G6`: real coding agent evaluation via Harbor (`terminus-2`: `gemini-3.8-flash` 100% vs `gemini-3.1-flash-lite` 25% / 0.405 mean reward) | User + Antigravity | 3 Dec | **done** |
 | 3 | P0 | Download **official Hack2skill PPT template** into `docs/` and populate slides with verified results | User + Antigravity | 4–5 Dec | awaiting template |
 | 4 | P0 | Record 5–6 min walkthrough demo video following `docs/DEMO_SCRIPT.md` | User | 5 Dec | script ready |
 | 5 | P0 | Submit all 4 deliverables on Hack2skill portal (brief from `docs/PORTAL_SUBMISSION_BRIEF.md`, public GitHub URL, demo video link, official PPT) | User | 6 Dec morning | pending |
-| 6 | Ops | Delete/confirm stopped `taskfactory-vm` after submission to avoid GCP charges | User | Post-submit | VM currently stopped |
+| 6 | Ops | Delete/confirm stopped `taskfactory-vm` after submission to avoid GCP charges | User | Post-submit | VM stopped |

@@ -1,0 +1,14 @@
+{
+  "task": "enforce-a-maximum-limit--c2-0007",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.8-flash",
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 498.51,
+  "cost_usd": 0.555766125,
+  "n_input_tokens": 2699810,
+  "n_output_tokens": 32334,
+  "trial_dir": "enforce-a-maximum-limit--c2-0007__z429Utx"
+}

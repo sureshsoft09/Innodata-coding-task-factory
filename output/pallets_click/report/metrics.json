@@ -37,5 +37,170 @@
     "min_instruction_distance": 0.685,
     "unique_categories": 7,
     "unique_strategies": 2
+  },
+  "agent_eval": {
+    "evaluated_tasks": 8,
+    "by_model": {
+      "terminus-2 (vertex_ai/gemini-3.1-flash-lite)": {
+        "evaluated": 8,
+        "solved": 2,
+        "partial": 2,
+        "failed": 4,
+        "crashed": 0,
+        "pass_at_1": 0.25,
+        "mean_reward": 0.405,
+        "mean_duration_s": 81.5,
+        "by_difficulty": {
+          "easy": {
+            "evaluated": 3,
+            "solved": 0,
+            "pass_at_1": 0.0,
+            "mean_reward": 0.303
+          },
+          "medium": {
+            "evaluated": 4,
+            "solved": 2,
+            "pass_at_1": 0.5,
+            "mean_reward": 0.583
+          },
+          "hard": {
+            "evaluated": 1,
+            "solved": 0,
+            "pass_at_1": 0.0,
+            "mean_reward": 0.0
+          }
+        },
+        "per_task": {
+          "add-memoization-decorato-c10-0017": {
+            "difficulty": "medium",
+            "category": "C10_caching",
+            "reward": 1.0,
+            "duration_s": 60.31
+          },
+          "add-step-validation-to-i-c2-0001": {
+            "difficulty": "easy",
+            "category": "C2_validation",
+            "reward": 0.9091,
+            "duration_s": 100.58
+          },
+          "enforce-a-maximum-limit--c2-0007": {
+            "difficulty": "easy",
+            "category": "C2_validation",
+            "reward": 0.0,
+            "duration_s": 75.98
+          },
+          "limit-maximum-command-in-c6-0009": {
+            "difficulty": "easy",
+            "category": "C6_state_machine",
+            "reward": 0.0,
+            "duration_s": 101.58
+          },
+          "limit-retries-for-confir-c8-0006": {
+            "difficulty": "medium",
+            "category": "C8_configuration",
+            "reward": 1.0,
+            "duration_s": 77.51
+          },
+          "refactor-type-conversion-c11-0018": {
+            "difficulty": "hard",
+            "category": "C11_architecture_refactor",
+            "reward": 0.0,
+            "duration_s": 45.89
+          },
+          "support-dynamic-evaluati-c7-0008": {
+            "difficulty": "medium",
+            "category": "C7_permissions",
+            "reward": 0.0,
+            "duration_s": 100.61
+          },
+          "support-unambiguous-part-c5-0002": {
+            "difficulty": "medium",
+            "category": "C5_search_filter_sort",
+            "reward": 0.3333,
+            "duration_s": 89.56
+          }
+        }
+      },
+      "terminus-2 (vertex_ai/gemini-3.8-flash)": {
+        "evaluated": 8,
+        "solved": 8,
+        "partial": 0,
+        "failed": 0,
+        "crashed": 0,
+        "pass_at_1": 1.0,
+        "mean_reward": 1.0,
+        "mean_duration_s": 423.4,
+        "by_difficulty": {
+          "easy": {
+            "evaluated": 3,
+            "solved": 3,
+            "pass_at_1": 1.0,
+            "mean_reward": 1.0
+          },
+          "medium": {
+            "evaluated": 4,
+            "solved": 4,
+            "pass_at_1": 1.0,
+            "mean_reward": 1.0
+          },
+          "hard": {
+            "evaluated": 1,
+            "solved": 1,
+            "pass_at_1": 1.0,
+            "mean_reward": 1.0
+          }
+        },
+        "per_task": {
+          "add-memoization-decorato-c10-0017": {
+            "difficulty": "medium",
+            "category": "C10_caching",
+            "reward": 1.0,
+            "duration_s": 538.9
+          },
+          "add-step-validation-to-i-c2-0001": {
+            "difficulty": "easy",
+            "category": "C2_validation",
+            "reward": 1.0,
+            "duration_s": 252.02
+          },
+          "enforce-a-maximum-limit--c2-0007": {
+            "difficulty": "easy",
+            "category": "C2_validation",
+            "reward": 1.0,
+            "duration_s": 498.51
+          },
+          "limit-maximum-command-in-c6-0009": {
+            "difficulty": "easy",
+            "category": "C6_state_machine",
+            "reward": 1.0,
+            "duration_s": 255.64
+          },
+          "limit-retries-for-confir-c8-0006": {
+            "difficulty": "medium",
+            "category": "C8_configuration",
+            "reward": 1.0,
+            "duration_s": 625.76
+          },
+          "refactor-type-conversion-c11-0018": {
+            "difficulty": "hard",
+            "category": "C11_architecture_refactor",
+            "reward": 1.0,
+            "duration_s": 293.29
+          },
+          "support-dynamic-evaluati-c7-0008": {
+            "difficulty": "medium",
+            "category": "C7_permissions",
+            "reward": 1.0,
+            "duration_s": 484.94
+          },
+          "support-unambiguous-part-c5-0002": {
+            "difficulty": "medium",
+            "category": "C5_search_filter_sort",
+            "reward": 1.0,
+            "duration_s": 438.02
+          }
+        }
+      }
+    }
   }
 }

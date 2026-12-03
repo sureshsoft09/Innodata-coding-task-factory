@@ -1,0 +1,14 @@
+{
+  "task": "add-memoization-decorato-c10-0017",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.1-flash-lite",
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 60.31,
+  "cost_usd": 0.0028513749999999997,
+  "n_input_tokens": 10891,
+  "n_output_tokens": 694,
+  "trial_dir": "add-memoization-decorato-c10-001__Ba3yPUe"
+}

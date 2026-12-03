@@ -36,3 +36,9 @@ Unlike naive LLM prompting—which frequently produces unrunnable patches, weak 
 - **Meaningful Variation:** **7 distinct categories** (`C2`, `C5`, `C6`, `C7`, `C8`, `C10`, `C11`), **3 difficulty tiers** (`3 easy`, `4 medium`, `1 hard`), **2 non-history strategies** (`6 S2`, `2 S3`), mean pairwise instruction diversity distance **`0.815`** (min `0.685`).
 - **Test Strength:** Mean AST mutation kill rate **`97.2%`** (min **`85.7%`**, 6/8 tasks at **`100%`**); 100% of partial solutions caught across all shipped tasks; all shipped tasks scored `5/5` on independent `G5` clarity/realism review.
 - **Cost Efficiency:** **`$0.92` per shipped task** (`$7.37` task-level / `$7.76` total including planning, `2.18M` tokens, well within `$12.00` budget cap).
+- **G6 Real Coding Agent Evaluation (Harbor `0.25.0`, 32/32 trials with 0 exceptions):**
+  - `nop` baseline: **`0.000`** (`0/8`)
+  - `terminus-2` (`vertex_ai/gemini-3.1-flash-lite`): **`25%` pass@1 / `0.405` mean reward** (`2` solved, `2` partial [`0.9091`, `0.3333`], `4` failed; `$0.09`, `3m 21s`)
+  - `terminus-2` (`vertex_ai/gemini-3.8-flash`): **`100%` pass@1 / `1.000` mean reward** (`8/8` solved from scratch reading only `instruction.md`; `$2.59`, `16m 23s`, solve range `252s`–`626s`)
+  - `oracle` reference patch: **`1.000`** (`8/8`)
+  - Demonstrates **+75 percentage point (`+0.595` reward) frontier-vs-lite separation**, live fractional reward scoring, and 100% task solvability.

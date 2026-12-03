@@ -1,0 +1,14 @@
+{
+  "task": "limit-retries-for-confir-c8-0006",
+  "agent": "terminus-2",
+  "model": "vertex_ai/gemini-3.8-flash",
+  "reward": 1.0,
+  "returncode": 0,
+  "timed_out": false,
+  "exception": null,
+  "duration_s": 625.76,
+  "cost_usd": 0.568798575,
+  "n_input_tokens": 2762762,
+  "n_output_tokens": 33219,
+  "trial_dir": "limit-retries-for-confir-c8-0006__8u8Xx9t"
+}
