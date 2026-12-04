@@ -1,6 +1,6 @@
 # Architecture & Technical Explanation
 
-Full design handbook: `docs/Track1_Coding_Task_Factory_Implementation_Plan.docx`. This document summarizes the implemented architecture, model/tool disclosures, variation strategy, and Harbor `0.25.x` verification pipeline for judges.
+This document summarizes the implemented architecture, model/tool disclosures, variation strategy, and Harbor `0.25.x` verification pipeline for judges.
 
 ## 1. Design Principles
 - **Deterministic where possible, LLM only where needed.** Repo ingestion, baseline flakiness detection, AST symbol/outline extraction, patch application, leak detection, safety screening, AST mutation testing, Harbor packaging, and fractional reward verification are all deterministic Python. LLMs are used strictly for task planning, specification writing, reference coding, test/partial generation, clarity/realism review, and targeted repair.

@@ -38,3 +38,8 @@ Thumbs.db
 
 # logs
 *.log
+
+# internal working notes (kept locally, not published)
+docs/
+PROJECT_STATUS.md
+
