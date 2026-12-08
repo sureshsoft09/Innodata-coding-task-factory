@@ -245,8 +245,10 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
         </div>
 
         {smokeError && (
-          <div className="error-banner" role="alert">
-            <strong>Execution Error:</strong> {smokeError}
+          <div className="lab-card-body">
+            <div className="error-banner" role="alert">
+              <strong>Execution Error:</strong> {smokeError}
+            </div>
           </div>
         )}
 
@@ -256,18 +258,18 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
               <span className={`status-pill ${smokeResult.smoke_ok ? "shipped" : "rejected"}`}>
                 {smokeResult.smoke_ok ? "✓ SMOKE OK · VERIFIED LIVE" : "⚠ UNEXPECTED RESULT"}
               </span>
-              <span className="meta-chip">Run ID: {smokeResult.run_id}</span>
-              <span className="meta-chip">Wall Time: {smokeResult.duration_s.toFixed(2)}s</span>
-              <span className="meta-chip">
+              <span className="lab-chip">Run ID: {smokeResult.run_id}</span>
+              <span className="lab-chip accent-blue">Wall Time: {smokeResult.duration_s.toFixed(2)}s</span>
+              <span className="lab-chip">
                 Baseline: {smokeResult.baseline.stable_passing} passed × {smokeResult.baseline.runs} runs (
                 {smokeResult.baseline.flaky} flaky)
               </span>
-              <span className="meta-chip">
+              <span className="lab-chip accent-emerald">
                 Shipped: {smokeResult.metrics.shipped}/{smokeResult.metrics.candidates} (
                 {smokeResult.metrics.rejected} rejected at G3)
               </span>
               {typeof smokeResult.metrics.mutation_kill_rate_mean === "number" && (
-                <span className="meta-chip">
+                <span className="lab-chip accent-orange">
                   Shipped AST Kill: {(smokeResult.metrics.mutation_kill_rate_mean * 100).toFixed(1)}%
                 </span>
               )}
@@ -345,75 +347,77 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
             </div>
           </div>
 
-          <div className="preset-row">
-            {MUTATION_PRESETS.map((p) => (
+          <div className="lab-card-body">
+            <div className="preset-row">
+              {MUTATION_PRESETS.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  className={`preset-btn ${mutFilename === p.filename ? "active" : ""}`}
+                  onClick={() => {
+                    setMutFilename(p.filename);
+                    setMutSource(p.source);
+                    runLiveMutate(p.filename, p.source);
+                  }}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              className="lab-editor"
+              rows={10}
+              value={mutSource}
+              onChange={(e) => setMutSource(e.target.value)}
+              spellCheck={false}
+              aria-label="Python source code to mutate"
+            />
+
+            <div className="lab-action-row">
               <button
-                key={p.label}
                 type="button"
-                className={`preset-btn ${mutFilename === p.filename ? "active" : ""}`}
-                onClick={() => {
-                  setMutFilename(p.filename);
-                  setMutSource(p.source);
-                  runLiveMutate(p.filename, p.source);
-                }}
+                className="secondary-action-btn"
+                onClick={() => runLiveMutate()}
+                disabled={mutRunning}
               >
-                {p.label}
+                {mutRunning ? "Parsing AST…" : "⚡ Generate Live AST Mutants"}
               </button>
-            ))}
-          </div>
+              {mutResult && (
+                <span className="lab-meta-note">
+                  <strong>{mutResult.total_mutants}</strong> mutants generated in{" "}
+                  <strong>{mutResult.duration_ms} ms</strong>
+                </span>
+              )}
+            </div>
 
-          <textarea
-            className="lab-editor"
-            rows={10}
-            value={mutSource}
-            onChange={(e) => setMutSource(e.target.value)}
-            spellCheck={false}
-            aria-label="Python source code to mutate"
-          />
+            {mutError && <div className="error-banner">{mutError}</div>}
 
-          <div className="lab-action-row">
-            <button
-              type="button"
-              className="secondary-action-btn"
-              onClick={() => runLiveMutate()}
-              disabled={mutRunning}
-            >
-              {mutRunning ? "Parsing AST…" : "⚡ Generate Live AST Mutants"}
-            </button>
             {mutResult && (
-              <span className="lab-meta-note">
-                <strong>{mutResult.total_mutants}</strong> mutants generated in{" "}
-                <strong>{mutResult.duration_ms} ms</strong>
-              </span>
+              <div className="mutant-output">
+                <div className="operator-chips">
+                  {Object.entries(mutResult.operator_counts).map(([op, count]) => (
+                    <span key={op} className="lab-chip accent-blue">
+                      {op}: {count}
+                    </span>
+                  ))}
+                </div>
+                <div className="mutant-list">
+                  {mutResult.mutants.slice(0, 8).map((m) => (
+                    <div key={m.mutant_id} className="mutant-card">
+                      <div className="mutant-card-head">
+                        <span className="mutant-id">{m.mutant_id}</span>
+                        <span className="mutant-desc">
+                          Line {m.lineno}: {m.description}
+                        </span>
+                      </div>
+                      <InlineDiff diff={m.diff} />
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
-
-          {mutError && <div className="error-banner">{mutError}</div>}
-
-          {mutResult && (
-            <div className="mutant-output">
-              <div className="operator-chips">
-                {Object.entries(mutResult.operator_counts).map(([op, count]) => (
-                  <span key={op} className="meta-chip">
-                    {op}: {count}
-                  </span>
-                ))}
-              </div>
-              <div className="mutant-list">
-                {mutResult.mutants.slice(0, 8).map((m) => (
-                  <div key={m.mutant_id} className="mutant-card">
-                    <div className="mutant-card-head">
-                      <span className="mutant-id">{m.mutant_id}</span>
-                      <span className="mutant-desc">
-                        Line {m.lineno}: {m.description}
-                      </span>
-                    </div>
-                    <InlineDiff diff={m.diff} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </section>
 
         {/* 3. Live G0 2-Layer Safety Screener */}
@@ -430,113 +434,115 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
             </div>
           </div>
 
-          <div className="preset-row">
-            {SAFETY_PRESETS.map((p) => (
+          <div className="lab-card-body">
+            <div className="preset-row">
+              {SAFETY_PRESETS.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  className={`preset-btn ${p.tone === "danger" ? "danger-preset" : "clean-preset"}`}
+                  onClick={() => {
+                    setSafeTitle(p.title);
+                    setSafeInst(p.instruction);
+                    setSafeSol(p.solution_code);
+                    setSafeTest(p.test_code);
+                    runLiveSafety({
+                      title: p.title,
+                      instruction: p.instruction,
+                      solution_code: p.solution_code,
+                      test_code: p.test_code,
+                    });
+                  }}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="safety-form">
+              <label className="field-label">
+                Task Title
+                <input
+                  type="text"
+                  className="lab-input"
+                  value={safeTitle}
+                  onChange={(e) => setSafeTitle(e.target.value)}
+                />
+              </label>
+              <label className="field-label">
+                Instruction Spec
+                <textarea
+                  className="lab-editor short"
+                  rows={2}
+                  value={safeInst}
+                  onChange={(e) => setSafeInst(e.target.value)}
+                />
+              </label>
+              <label className="field-label">
+                Reference Solution Code
+                <textarea
+                  className="lab-editor short"
+                  rows={3}
+                  value={safeSol}
+                  onChange={(e) => setSafeSol(e.target.value)}
+                  spellCheck={false}
+                />
+              </label>
+              <label className="field-label">
+                Hidden Feature Test Code
+                <textarea
+                  className="lab-editor short"
+                  rows={3}
+                  value={safeTest}
+                  onChange={(e) => setSafeTest(e.target.value)}
+                  spellCheck={false}
+                />
+              </label>
+            </div>
+
+            <div className="lab-action-row">
               <button
-                key={p.label}
                 type="button"
-                className={`preset-btn ${p.tone === "danger" ? "danger-preset" : "clean-preset"}`}
-                onClick={() => {
-                  setSafeTitle(p.title);
-                  setSafeInst(p.instruction);
-                  setSafeSol(p.solution_code);
-                  setSafeTest(p.test_code);
-                  runLiveSafety({
-                    title: p.title,
-                    instruction: p.instruction,
-                    solution_code: p.solution_code,
-                    test_code: p.test_code,
-                  });
-                }}
+                className="secondary-action-btn"
+                onClick={() => runLiveSafety()}
+                disabled={safeRunning}
               >
-                {p.label}
+                {safeRunning ? "Scanning…" : "🛡 Run G0 Safety Screen"}
               </button>
-            ))}
-          </div>
+              {safeResult && (
+                <span className="lab-meta-note">
+                  Completed in <strong>{safeResult.duration_ms} ms</strong>
+                </span>
+              )}
+            </div>
 
-          <div className="safety-form">
-            <label className="field-label">
-              Task Title
-              <input
-                type="text"
-                className="lab-input"
-                value={safeTitle}
-                onChange={(e) => setSafeTitle(e.target.value)}
-              />
-            </label>
-            <label className="field-label">
-              Instruction Spec
-              <textarea
-                className="lab-editor short"
-                rows={2}
-                value={safeInst}
-                onChange={(e) => setSafeInst(e.target.value)}
-              />
-            </label>
-            <label className="field-label">
-              Reference Solution Code
-              <textarea
-                className="lab-editor short"
-                rows={3}
-                value={safeSol}
-                onChange={(e) => setSafeSol(e.target.value)}
-                spellCheck={false}
-              />
-            </label>
-            <label className="field-label">
-              Hidden Feature Test Code
-              <textarea
-                className="lab-editor short"
-                rows={3}
-                value={safeTest}
-                onChange={(e) => setSafeTest(e.target.value)}
-                spellCheck={false}
-              />
-            </label>
-          </div>
+            {safeError && <div className="error-banner">{safeError}</div>}
 
-          <div className="lab-action-row">
-            <button
-              type="button"
-              className="secondary-action-btn"
-              onClick={() => runLiveSafety()}
-              disabled={safeRunning}
-            >
-              {safeRunning ? "Scanning…" : "🛡 Run G0 Safety Screen"}
-            </button>
             {safeResult && (
-              <span className="lab-meta-note">
-                Completed in <strong>{safeResult.duration_ms} ms</strong>
-              </span>
+              <div className="safety-output">
+                <div className={`safety-verdict ${safeResult.passed ? "pass" : "fail"}`}>
+                  <strong>
+                    {safeResult.passed
+                      ? "✓ G0 PASSED — Candidate cleared for execution"
+                      : `✕ G0 REJECTED — ${safeResult.hits.length} security/safety violation(s) blocked`}
+                  </strong>
+                </div>
+                <ul className="gate-timeline">
+                  {safeResult.layers.map((layer) => (
+                    <li key={layer.name} className={`gate-row ${layer.status}`}>
+                      <MiniGateBadge status={layer.status} />
+                      <div className="gate-row-content">
+                        <div className="gate-name">{layer.name}</div>
+                        <div className="gate-summary">
+                          {layer.hits.length === 0 ? "Clean — zero violations detected." : layer.hits.join(" · ")}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
-
-          {safeError && <div className="error-banner">{safeError}</div>}
-
-          {safeResult && (
-            <div className="safety-output">
-              <div className={`safety-verdict ${safeResult.passed ? "pass" : "fail"}`}>
-                <strong>
-                  {safeResult.passed
-                    ? "✓ G0 PASSED — Candidate cleared for execution"
-                    : `✕ G0 REJECTED — ${safeResult.hits.length} security/safety violation(s) blocked`}
-                </strong>
-              </div>
-              <ul className="gate-timeline">
-                {safeResult.layers.map((layer) => (
-                  <li key={layer.name} className={`gate-row ${layer.status}`}>
-                    <MiniGateBadge status={layer.status} />
-                    <div className="gate-row-content">
-                      <div className="gate-name">{layer.name}</div>
-                      <div className="gate-summary">
-                        {layer.hits.length === 0 ? "Clean — zero violations detected." : layer.hits.join(" · ")}
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </section>
       </div>
     </div>

@@ -1384,13 +1384,46 @@ pre,
   }
 }
 
+.lab-card-body {
+  padding: 18px 22px 22px;
+}
+
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #edf2f8;
+  color: var(--navy);
+  border: 1px solid #cbd5e1;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.lab-chip.accent-blue {
+  background: var(--blue-soft);
+  color: var(--cobalt);
+  border-color: #bfdbfe;
+}
+
+.lab-chip.accent-emerald {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: #a7f3d0;
+}
+
+.lab-chip.accent-orange {
+  background: var(--orange-soft);
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
 .live-result-box {
-  margin-top: 16px;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .live-summary-bar {
@@ -1398,6 +1431,10 @@ pre,
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  padding: 16px 22px 4px;
+  background: #f8fafd;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
 }
 
 .lab-two-col {
@@ -1416,18 +1453,19 @@ pre,
 .preset-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .preset-btn {
   border: 1px solid var(--border-strong);
   background: #f8fafd;
   color: var(--navy);
-  font-size: 12px;
+  font-size: 12.2px;
   font-weight: 650;
-  padding: 5px 10px;
+  padding: 7px 12px;
   border-radius: 8px;
+  line-height: 1.3;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -1444,15 +1482,25 @@ pre,
 }
 
 .preset-btn.clean-preset {
-  border-color: #bbf7d0;
+  border-color: #86efac;
   background: var(--emerald-soft);
   color: var(--emerald);
 }
 
+.preset-btn.clean-preset:hover {
+  background: #d1fae5;
+  border-color: var(--emerald);
+}
+
 .preset-btn.danger-preset {
-  border-color: #fecaca;
+  border-color: #fca5a5;
   background: var(--red-soft);
   color: var(--red);
+}
+
+.preset-btn.danger-preset:hover {
+  background: #fee2e2;
+  border-color: var(--red);
 }
 
 .lab-editor {
@@ -1529,21 +1577,23 @@ pre,
 .mutant-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 460px;
+  gap: 12px;
+  max-height: 540px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 2px 4px 4px 0;
 }
 
 .mutant-card {
-  border: 1px solid var(--border);
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   overflow: hidden;
   background: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
 .mutant-card-head {
-  padding: 7px 12px;
+  padding: 8px 12px;
   background: #f8fafd;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -1566,8 +1616,11 @@ pre,
 }
 
 .compact-diff {
-  max-height: 140px;
-  font-size: 11.4px;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+  font-size: 11.8px;
+  padding: 8px 0;
 }
 
 .safety-verdict {
