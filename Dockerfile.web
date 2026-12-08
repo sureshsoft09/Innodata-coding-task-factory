@@ -1,0 +1,42 @@
+# Production unified web container for Coding Task Factory (Google Cloud Run / Docker).
+# Serves the React SPA (/), FastAPI REST API (/api/*), Swagger docs (/docs), offline HTML
+# reports (/api/repos/*/report), Harbor .zip downloads, and the live G0-G4 verification lab.
+# (Root `Dockerfile` remains untouched as the standardized Track 1 CLI/Harbor container.)
+
+# Stage 1: Build React + TypeScript dashboard
+FROM node:20-slim AS frontend-builder
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# Stage 2: Lightweight Python 3.12 runtime serving FastAPI + bundled SPA + live pipeline engine
+FROM python:3.12-slim
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8080 \
+    TF_OUTPUT_DIR=/app/output \
+    TF_FRONTEND_DIR=/app/frontend/dist
+
+RUN apt-get update -qq \
+    && apt-get install -y -qq --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml README.md ./
+COPY pipeline ./pipeline
+COPY backend ./backend
+COPY mcp_servers ./mcp_servers
+COPY configs ./configs
+COPY tests/fixtures ./tests/fixtures
+COPY output/README.md ./output/README.md
+COPY output/pallets_click ./output/pallets_click
+COPY --from=frontend-builder /web/dist ./frontend/dist
+
+RUN pip install --no-cache-dir -e ".[api]"
+
+EXPOSE 8080
+
+CMD ["sh", "-c", "uvicorn backend.api.main:app --host 0.0.0.0 --port ${PORT:-8080} --workers 1"]

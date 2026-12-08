@@ -1,6 +1,7 @@
 // Task Factory Verification & Benchmark Inspection Console (Innodata AI Hackathon — Track 1).
 import { useEffect, useMemo, useState } from "react";
 import { api, GateStatus, RepoMetrics, TaskDetail, TaskSummary } from "./api";
+import LiveLab from "./LiveLab";
 
 const GATES = [
   "G0_structure",
@@ -13,8 +14,9 @@ const GATES = [
   "G6_agents",
 ];
 
+type AppView = "benchmark" | "lab";
 type FilterMode = "all" | "shipped" | "rejected";
-type ModalTab = "overview" | "instruction" | "gates" | "diff";
+type ModalTab = "overview" | "instruction" | "gates" | "diff" | "harbor";
 
 function formatCategory(cat?: string): string {
   if (!cat) return "-";
@@ -99,12 +101,20 @@ function DiffViewer({ patch }: { patch: string }) {
 interface TaskModalProps {
   detail: TaskDetail;
   summary: TaskSummary | null;
+  downloadUrl?: string;
   onClose: () => void;
 }
 
-function TaskModal({ detail, summary, onClose }: TaskModalProps) {
+function TaskModal({ detail, summary, downloadUrl, onClose }: TaskModalProps) {
   const [tab, setTab] = useState<ModalTab>("overview");
   const [copied, setCopied] = useState<string>("");
+  const harborFiles = detail.harbor_files ?? [];
+  const [selectedHarborPath, setSelectedHarborPath] = useState<string>(harborFiles[0]?.path ?? "");
+
+  useEffect(() => {
+    setSelectedHarborPath(harborFiles[0]?.path ?? "");
+    setTab("overview");
+  }, [detail.evidence.task_id]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -162,22 +172,34 @@ function TaskModal({ detail, summary, onClose }: TaskModalProps) {
             <div className="modal-task-id">{ev.task_id}</div>
           </div>
 
-          <button
-            type="button"
-            className="modal-close-btn"
-            onClick={onClose}
-            aria-label="Close task inspector"
-            title="Close (Esc)"
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path
-                d="M6 6l12 12M18 6L6 18"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
+          <div className="modal-header-actions">
+            {downloadUrl && (
+              <a
+                href={downloadUrl}
+                className="download-zip-btn"
+                download
+                title="Download complete Harbor 0.25.0 task folder (.zip)"
+              >
+                ⬇ Harbor .zip
+              </a>
+            )}
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={onClose}
+              aria-label="Close task inspector"
+              title="Close (Esc)"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div className="modal-tabs" role="tablist">
@@ -217,6 +239,17 @@ function TaskModal({ detail, summary, onClose }: TaskModalProps) {
               onClick={() => setTab("diff")}
             >
               Reference Patch Diff
+            </button>
+          )}
+          {harborFiles.length > 0 && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "harbor"}
+              className={`modal-tab ${tab === "harbor" ? "active" : ""}`}
+              onClick={() => setTab("harbor")}
+            >
+              Harbor 0.25 Package ({harborFiles.length})
             </button>
           )}
         </div>
@@ -363,6 +396,37 @@ function TaskModal({ detail, summary, onClose }: TaskModalProps) {
               <DiffViewer patch={detail.patch} />
             </div>
           )}
+
+          {tab === "harbor" && harborFiles.length > 0 && (() => {
+            const activeFile =
+              harborFiles.find((f) => f.path === selectedHarborPath) ?? harborFiles[0];
+            return (
+              <div className="modal-panel">
+                <div className="panel-head wrap">
+                  <div className="harbor-file-pills" role="tablist" aria-label="Harbor package files">
+                    {harborFiles.map((f) => (
+                      <button
+                        key={f.path}
+                        type="button"
+                        className={`harbor-file-pill ${activeFile.path === f.path ? "active" : ""}`}
+                        onClick={() => setSelectedHarborPath(f.path)}
+                      >
+                        {f.path}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="copy-btn"
+                    onClick={() => copyText(`harbor:${activeFile.path}`, activeFile.content)}
+                  >
+                    {copied === `harbor:${activeFile.path}` ? "✓ Copied" : "Copy File"}
+                  </button>
+                </div>
+                <pre className="code-block tall-pre">{activeFile.content}</pre>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </div>
@@ -370,11 +434,13 @@ function TaskModal({ detail, summary, onClose }: TaskModalProps) {
 }
 
 export default function App() {
+  const [view, setView] = useState<AppView>("benchmark");
   const [repos, setRepos] = useState<string[]>([]);
   const [repo, setRepo] = useState<string>("");
   const [metrics, setMetrics] = useState<RepoMetrics | null>(null);
   const [tasks, setTasks] = useState<TaskSummary[]>([]);
   const [detail, setDetail] = useState<TaskDetail | null>(null);
+  const [detailDownloadUrl, setDetailDownloadUrl] = useState<string | undefined>(undefined);
   const [selectedSummary, setSelectedSummary] = useState<TaskSummary | null>(null);
   const [loadingTaskId, setLoadingTaskId] = useState<string>("");
   const [filter, setFilter] = useState<FilterMode>("all");
@@ -405,9 +471,18 @@ export default function App() {
     setSelectedSummary(task);
     api
       .task(repo, task.task_id)
-      .then((d) => setDetail(d))
+      .then((d) => {
+        setDetail(d);
+        setDetailDownloadUrl(api.downloadTaskUrl(repo, task.task_id));
+      })
       .catch((e) => setError(String(e)))
       .finally(() => setLoadingTaskId(""));
+  };
+
+  const openLiveTask = (summary: TaskSummary, liveDetail: TaskDetail) => {
+    setSelectedSummary(summary);
+    setDetail(liveDetail);
+    setDetailDownloadUrl(undefined);
   };
 
   const filteredTasks = useMemo(() => {
@@ -552,7 +627,61 @@ export default function App() {
         <div className="brand-gradient-strip" />
       </header>
 
+      <nav className="subnav-bar" aria-label="Workspace navigation">
+        <div className="subnav-inner">
+          <div className="subnav-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "benchmark"}
+              className={`subnav-tab ${view === "benchmark" ? "active" : ""}`}
+              onClick={() => setView("benchmark")}
+            >
+              Production Benchmark ({repo ? repo.replace(/_/g, "/") : "pallets/click"})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "lab"}
+              className={`subnav-tab ${view === "lab" ? "active" : ""}`}
+              onClick={() => setView("lab")}
+            >
+              ⚡ Live Engine Lab
+              <span className="subnav-badge">RUN LIVE</span>
+            </button>
+          </div>
+
+          <div className="subnav-links">
+            {repo && (
+              <a
+                href={api.reportUrl(repo)}
+                target="_blank"
+                rel="noreferrer"
+                className="subnav-link"
+              >
+                Audit Report (HTML) ↗
+              </a>
+            )}
+            <a href="/docs" target="_blank" rel="noreferrer" className="subnav-link">
+              API Docs (/docs) ↗
+            </a>
+            <a
+              href="https://github.com/sureshsoft09/Innodata-coding-task-factory"
+              target="_blank"
+              rel="noreferrer"
+              className="subnav-link"
+            >
+              GitHub Repo ↗
+            </a>
+          </div>
+        </div>
+      </nav>
+
       <main className="main-container">
+        {view === "lab" ? (
+          <LiveLab onInspectLiveTask={openLiveTask} />
+        ) : (
+          <>
         {error && (
           <div className="error-banner" role="alert">
             <strong>Connection Error:</strong> {error} — ensure the FastAPI backend is running on port{" "}
@@ -828,14 +957,18 @@ export default function App() {
             </table>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {detail && (
         <TaskModal
           detail={detail}
           summary={selectedSummary}
+          downloadUrl={detailDownloadUrl}
           onClose={() => {
             setDetail(null);
+            setDetailDownloadUrl(undefined);
             setSelectedSummary(null);
           }}
         />

@@ -1,5 +1,8 @@
 # Task Factory — Innodata AI Hackathon (Track 1: Coding Task Factory)
 
+> **Live Deployed Prototype (Google Cloud Run):** **[https://coding-task-factory-728050037882.us-central1.run.app](https://coding-task-factory-728050037882.us-central1.run.app)**
+> Includes the interactive `pallets/click` Harbor `0.25.0` benchmark & G6 evaluation console, Harbor `.zip` task package explorer/downloader, standalone HTML audit report, Swagger API (`/docs`), and the **⚡ Live Engine Lab** (on-demand live `G0`–`G4` pipeline runner, `G3` AST mutation playground, and `G0` 2-layer safety screener).
+
 Task Factory is an automated, reusable pipeline that turns a real, pinned software repository into **new, realistic, Harbor `0.25.x`-compliant feature-development tasks** for evaluating AI coding agents. Every shipped task package includes a clear `instruction.md`, a git-applyable reference patch (`solution/patch.diff`), hidden feature tests + SWE-bench manifests (`tests/fail_to_pass.json`, `tests/pass_to_pass.json`), a fractional reward verifier, and **automated validation evidence** (`G0`–`G5` + Harbor `nop=0.0` / `oracle=1.0`). Tasks failing any guardrail are rejected and logged with exact reasons.
 
 > **Target repository:** [`pallets/click`](https://github.com/pallets/click) pinned at release tag `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, `BSD-3-Clause`). Every generated task starts from this unmodified real commit and introduces new features or rule changes (`S2` Rule Mutation + `S3` Extension Points) that do not exist upstream.
@@ -129,13 +132,14 @@ harbor run -p output/pallets_click/tasks/<task_id> -a oracle -k 1 -o /tmp/hb_ora
 |---|---|
 | `pipeline/` | Core package: ingestion, analysis, planning, patch-based generation, repair, validation (`G0`–`G5b`), Harbor `0.25.x` packager, reporting, LLM clients, ADK skeleton |
 | `mcp_servers/` | FastMCP tool servers (`repo_tools`, `sandbox_exec`, `test_tools`, `harbor_tools`) |
-| `backend/` | FastAPI read API over `output/` |
-| `frontend/` | React + TypeScript inspection dashboard |
+| `backend/` | FastAPI unified server: benchmark API over `output/`, Harbor `.zip` downloads, Live Engine Lab (`G0`–`G4` smoke, `G3` AST mutator, `G0` safety screener), and bundled React SPA |
+| `frontend/` | React + TypeScript inspection console & Live Engine Lab |
 | `configs/` | `click_run.yaml`, `default.yaml`, `models.yaml`, `pricing.yaml`, `repos/pallets_click.yaml` |
 | `scripts/gcp/` | Reproducible GCP Docker VM creation & Harbor/click baseline scripts |
 | `tests/` | Unit & integration tests + bundled fixture repo |
 | `output/` | Curated Harbor `0.25.x` task packages, rejected samples, evidence JSON, HTML/MD reports |
-| `Dockerfile` | Standardized container image for running Task Factory itself |
+| `Dockerfile` | Standardized container image for running Task Factory CLI & Harbor verification |
+| `Dockerfile.web` | Multi-stage production web container (React SPA + FastAPI + Live Engine Lab) deployed on Google Cloud Run (`cloudbuild.web.yaml`) |
 
 ## Security & Secrets
 This repository is public. **Never commit API keys or `.env`.** Credentials live strictly in environment variables or local git-ignored `.env` (see `.env.example`).
