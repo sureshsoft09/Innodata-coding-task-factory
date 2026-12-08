@@ -231,6 +231,7 @@ class LiveAIGuard:
                 temperature=temperature,
                 max_output_tokens=max_tokens,
                 response_mime_type="application/json",
+                thinking_config=types.ThinkingConfig(thinking_budget=512),
             ),
         )
         usage = getattr(resp, "usage_metadata", None)
@@ -269,7 +270,7 @@ def synthesize_and_audit(
             f"{focus_line}\n"
             f"Starting Python code:\n```python\n{req.source_code}\n```"
         )
-        raw_synth, tin1, tout1 = call_fn(model, SYNTHESIS_SYSTEM_PROMPT, synth_user, 0.25, 3072)
+        raw_synth, tin1, tout1 = call_fn(model, SYNTHESIS_SYSTEM_PROMPT, synth_user, 0.25, 8192)
         total_in += tin1
         total_out += tout1
         synth = parse_json(raw_synth)
@@ -362,7 +363,7 @@ def synthesize_and_audit(
             f"instruction.md:\n{instruction_md}\n\n"
             f"Hidden feature tests:\n=== FILE: tests/test_tf_live.py ===\n{feature_tests_code}"
         )
-        raw_rev, tin2, tout2 = call_fn(model, _load_clarity_prompt(), review_user, 0.0, 1024)
+        raw_rev, tin2, tout2 = call_fn(model, _load_clarity_prompt(), review_user, 0.0, 4096)
         total_in += tin2
         total_out += tout2
         rev = parse_json(raw_rev)
