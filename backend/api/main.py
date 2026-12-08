@@ -23,12 +23,13 @@ import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from backend.api.live_ai import LIVE_AI_GUARD, SynthesizeRequest, synthesize_and_audit
 from pipeline.config import load_repo_config, load_run_config
 from pipeline.models import Candidate, Category, Difficulty, Strategy
 from pipeline.run import run_pipeline
@@ -149,11 +150,14 @@ def _build_task_detail(run: Path, task_id: str) -> dict:
 
 @app.get("/api/health")
 def health():
+    ai_stat = LIVE_AI_GUARD.status()
     return {
         "status": "ok",
         "output_dir": str(OUTPUT),
         "repos": _list_repo_names(),
         "live_engine": True,
+        "live_vertex_ai": ai_stat["enabled"],
+        "live_vertex_model": ai_stat["model"],
         "frontend_bundled": (FRONTEND_DIST / "index.html").is_file(),
     }
 
@@ -354,6 +358,20 @@ def live_safety(req: SafetyRequest):
             {"name": "Layer 2b · Hidden Test & Credential Guardrail (G0)", "status": "pass" if not test_hits else "fail", "hits": test_hits},
         ],
     }
+
+
+@app.get("/api/live/ai-status")
+def live_ai_status():
+    """Return Vertex AI live synthesizer configuration and remaining demo quota."""
+    return LIVE_AI_GUARD.status()
+
+
+@app.post("/api/live/synthesize")
+def live_synthesize(req: SynthesizeRequest, request: Request):
+    """Synthesize a brand-new coding task with live Vertex AI Gemini and audit via G0 + G3 + blind G5."""
+    fwd = request.headers.get("x-forwarded-for", "")
+    client_ip = fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+    return synthesize_and_audit(req, client_ip=client_ip)
 
 
 # ==================== UNIFIED PRODUCTION FRONTEND SERVING ====================

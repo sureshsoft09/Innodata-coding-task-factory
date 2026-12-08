@@ -1,7 +1,7 @@
 # Task Factory — Innodata AI Hackathon (Track 1: Coding Task Factory)
 
 > **Live Deployed Prototype (Google Cloud Run):** **[https://coding-task-factory-728050037882.us-central1.run.app](https://coding-task-factory-728050037882.us-central1.run.app)**
-> Includes the interactive `pallets/click` Harbor `0.25.0` benchmark & G6 evaluation console, Harbor `.zip` task package explorer/downloader, standalone HTML audit report, Swagger API (`/docs`), and the **⚡ Live Engine Lab** (on-demand live `G0`–`G4` pipeline runner, `G3` AST mutation playground, and `G0` 2-layer safety screener).
+> Includes the interactive `pallets/click` Harbor `0.25.0` benchmark & G6 evaluation console, Harbor `.zip` task package explorer/downloader, standalone HTML audit report, Swagger API (`/docs`), and the **⚡ Live Engine Lab** (strictly capped **live Vertex AI `gemini-3.8-flash` Task Synthesizer + blind `G5` Clarity Reviewer**, live `G0`–`G4` pipeline runner, `G3` AST mutation playground, and `G0` 2-layer safety screener).
 
 Task Factory is an automated, reusable pipeline that turns a real, pinned software repository into **new, realistic, Harbor `0.25.x`-compliant feature-development tasks** for evaluating AI coding agents. Every shipped task package includes a clear `instruction.md`, a git-applyable reference patch (`solution/patch.diff`), hidden feature tests + SWE-bench manifests (`tests/fail_to_pass.json`, `tests/pass_to_pass.json`), a fractional reward verifier, and **automated validation evidence** (`G0`–`G5` + Harbor `nop=0.0` / `oracle=1.0`). Tasks failing any guardrail are rejected and logged with exact reasons.
 

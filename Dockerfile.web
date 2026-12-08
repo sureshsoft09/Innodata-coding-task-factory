@@ -35,7 +35,7 @@ COPY output/README.md ./output/README.md
 COPY output/pallets_click ./output/pallets_click
 COPY --from=frontend-builder /web/dist ./frontend/dist
 
-RUN pip install --no-cache-dir -e ".[api]"
+RUN pip install --no-cache-dir -e ".[api,vertex]"
 
 EXPOSE 8080
 

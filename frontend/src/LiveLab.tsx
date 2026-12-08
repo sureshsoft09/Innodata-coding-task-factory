@@ -8,6 +8,7 @@ import {
   TaskDetail,
   TaskSummary,
 } from "./api";
+import LiveVertexPanel from "./LiveVertexPanel";
 
 const LIVE_GATES = [
   "G0_structure",
@@ -214,12 +215,15 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
 
   return (
     <div className="lab-stack">
-      {/* ==================== 1. LIVE END-TO-END PIPELINE RUNNER ==================== */}
+      {/* ==================== 1. LIVE VERTEX AI GEMINI SYNTHESIZER & G5 REVIEWER ==================== */}
+      <LiveVertexPanel />
+
+      {/* ==================== 2. LIVE END-TO-END PIPELINE RUNNER ==================== */}
       <section className="surface-card lab-hero-card">
         <div className="section-header wrap">
           <div>
             <div className="lab-kicker">LIVE SERVER EXECUTION · ISOLATED TEMP WORKSPACE · $0 LLM COST</div>
-            <h2 className="section-title">1. Live End-to-End 7-Gate Verification Pipeline (G0–G4)</h2>
+            <h2 className="section-title">2. Live End-to-End 7-Gate Verification Pipeline (G0–G4)</h2>
             <p className="section-desc">
               Triggers the real Python <code>pipeline.run</code> engine live on the server against{" "}
               <code>sample_repo</code>: runs 2× baseline <code>pytest</code>, AST profiling, G0 leak/safety
@@ -338,7 +342,7 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
           <div className="section-header wrap">
             <div>
               <div className="lab-kicker">GATE G3 · ANTI-SHORTCUT ENGINE</div>
-              <h2 className="section-title">2. Live AST Mutation Playground</h2>
+              <h2 className="section-title">3. Live AST Mutation Playground</h2>
               <p className="section-desc">
                 Edit any Python function below to see how Gate <code>G3</code> synthesizes single-change AST
                 mutants (<code>&lt;</code>→<code>&lt;=</code>, operator flips, constant shifts,{" "}
@@ -425,7 +429,7 @@ export default function LiveLab({ onInspectLiveTask }: LiveLabProps) {
           <div className="section-header wrap">
             <div>
               <div className="lab-kicker">GATE G0 · 2-LAYER SECURITY &amp; LEAK GUARDRAIL</div>
-              <h2 className="section-title">3. Live Safety &amp; Secret Screener</h2>
+              <h2 className="section-title">4. Live Safety &amp; Secret Screener</h2>
               <p className="section-desc">
                 Test our deterministic <code>G0</code> guardrail across intent specs, solution patches, and
                 hidden test files (blocking exploits, shell injection, external URLs, and live secrets in

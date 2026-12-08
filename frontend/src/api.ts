@@ -130,6 +130,77 @@ export interface LiveSafetyResult {
   layers: SafetyLayerResult[];
 }
 
+export interface LiveAIStatus {
+  enabled: boolean;
+  provider: string;
+  project: string | null;
+  location: string;
+  model: string;
+  runs_used: number;
+  max_runs: number;
+  runs_remaining: number;
+  spent_usd: number;
+  budget_usd: number;
+  tokens_used: number;
+  ip_limit_per_10m: number;
+}
+
+export interface LiveSynthesizeRequest {
+  filename: string;
+  source_code: string;
+  strategy: string;
+  category: string;
+  difficulty: string;
+  focus: string;
+}
+
+export interface LiveSynthesizeResult {
+  model: string;
+  location: string;
+  duration_s: number;
+  tokens: { input: number; output: number; total: number };
+  cost_usd: number;
+  overall_status: "READY_FOR_HARBOR" | "NEEDS_REPAIR";
+  quota: LiveAIStatus;
+  task: {
+    title: string;
+    strategy: string;
+    category: string;
+    difficulty: string;
+    rationale: string;
+    rules: string[];
+    instruction_md: string;
+    solution_code: string;
+    feature_tests_code: string;
+    patch_diff: string;
+  };
+  gates: {
+    G0_safety: {
+      status: "pass" | "fail";
+      summary: string;
+      hits: string[];
+      syntax_errors: string[];
+    };
+    G3_mutation: {
+      status: "pass" | "fail";
+      summary: string;
+      total_mutants: number;
+      operator_counts: Record<string, number>;
+      mutants: MutantItem[];
+    };
+    G5_clarity: {
+      status: "pass" | "fail";
+      summary: string;
+      score: number;
+      realistic: boolean;
+      unspecified_tested_behaviours: string[];
+      ambiguities: string[];
+      realism_issues: string[];
+      comments: string;
+    };
+  };
+}
+
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`/api${path}`);
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
@@ -171,4 +242,7 @@ export const api = {
     solution_code: string;
     test_code: string;
   }) => post<LiveSafetyResult>("/live/safety", payload),
+  liveAiStatus: () => get<LiveAIStatus>("/live/ai-status"),
+  liveSynthesize: (payload: LiveSynthesizeRequest) =>
+    post<LiveSynthesizeResult>("/live/synthesize", payload),
 };
